@@ -44,7 +44,6 @@ export default function ArchivePage({
   return (
     <section className="archive-page">
       <div className="dashboard-welcome">
-        <h2>{t.archivePageTitle}</h2>
         <p>{t.archivePageDescription}</p>
       </div>
 

@@ -258,8 +258,6 @@ export const strings = {
     emptyTaskSubtitle: "Yeni bir görev ekleyerek başla.",
     emptyTaskMessage: "Görev bulunamadı.",
     completedSection: "Tamamlandı",
-
-    archivePageTitle: "Arşiv",
     archivePageDescription:
       "Bugüne kadar eklenmiş ve silinmemiş tüm görevler burada listelenir.",
     archiveTabsLabel: "Arşiv bölümleri",
@@ -327,8 +325,6 @@ export const strings = {
     oneTimeEmptySubtitle: "Filtreyi değiştirerek diğer görevlere bakabilirsin.",
     newProjectLabel: "Yeni proje",
     newProjectTaskLabel: "Yeni proje görevi",
-
-    projectsPageTitle: "Projeler",
     projectsPageDescription:
       "Projelerine özel görev klasörleri oluşturabilirsin.",
     newProjectPlaceholder: "Yeni proje adı...",
@@ -1115,8 +1111,6 @@ export const strings = {
     emptyTaskSubtitle: "Add a new task to get started.",
     emptyTaskMessage: "No tasks found.",
     completedSection: "Completed",
-
-    archivePageTitle: "Archive",
     archivePageDescription:
       "Every task you've added so far, unless deleted, is listed here.",
     archiveTabsLabel: "Archive sections",
@@ -1184,8 +1178,6 @@ export const strings = {
     oneTimeEmptySubtitle: "Change the filter to see other tasks.",
     newProjectLabel: "New project",
     newProjectTaskLabel: "New project task",
-
-    projectsPageTitle: "Projects",
     projectsPageDescription: "Create dedicated task folders for your projects.",
     newProjectPlaceholder: "New project name...",
     addProjectButton: "Add Project",

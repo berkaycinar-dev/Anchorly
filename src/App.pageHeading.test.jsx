@@ -26,6 +26,15 @@ describe("page heading", () => {
     expect(headings[0]).toHaveAccessibleName(name);
   });
 
+  it.each([
+    ["/archive", "Archive"],
+    ["/projects", "Projects"],
+  ])("shows the title of %s only once", (path, name) => {
+    renderApp(path);
+
+    expect(screen.getAllByRole("heading", { name })).toHaveLength(1);
+  });
+
   it("leaves focus alone on the first load", () => {
     renderApp("/calendar");
 
