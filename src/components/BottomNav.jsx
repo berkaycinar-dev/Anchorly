@@ -4,6 +4,7 @@ import Icon from "./Icon";
 import { NAV_ICONS } from "./navIcons";
 import { routes, getRouteForPathname } from "../routes";
 import { BottomNavAccountCard, BottomNavSignOut } from "./BottomNavAccount";
+import { getNavBadgeLabel } from "./navBadgeLabel";
 
 const PRIMARY_ROUTE_KEYS = ["Dashboard", "Today", "Daily Routine", "Calendar"];
 const TAB_TITLE_KEYS = { "Daily Routine": "routineTab" };
@@ -126,9 +127,14 @@ function BottomNav({ t, badges = {} }) {
     }
 
     return (
-      <span key={badgeCount} className={className}>
-        {badgeCount}
-      </span>
+      <>
+        <span key={badgeCount} className={className} aria-hidden="true">
+          {badgeCount}
+        </span>
+        <span className="visually-hidden">
+          , {getNavBadgeLabel(t, routeKey, badgeCount)}
+        </span>
+      </>
     );
   }
 

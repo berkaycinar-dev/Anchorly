@@ -94,7 +94,8 @@ function ProjectListPanel({
   return (
     <aside className="project-list-panel" aria-label={t.projectListLabel}>
       <div className="project-list-header">
-        <h2>{t.projectsPageTitle}</h2>
+        {/* The page's h1 already says "Projects"; this names the panel without repeating it on screen. */}
+        <h2 className="visually-hidden">{t.projectListLabel}</h2>
         <button
           type="button"
           className="icon-button icon-button-filled"

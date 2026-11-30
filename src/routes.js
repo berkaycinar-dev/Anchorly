@@ -34,6 +34,9 @@ export const accountRoute = {
   titleKey: "accountPageLink",
 };
 
+// The page's h1. Focus moves here after navigation so screen readers announce the new page.
+export const PAGE_TITLE_ID = "page-title";
+
 export const PROJECT_DETAIL_PATH = "/projects/:projectId";
 
 export const ARCHIVE_SERIES_PATH = "/archive/series/:groupId";

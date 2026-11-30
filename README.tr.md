@@ -33,6 +33,7 @@ Anchorly, React ile geliştirdiğim bir görev ve alışkanlık panosu. Günlük
 - **Arşiv:** tüm görevlerine göz at; duruma ve tarih aralığına göre filtrele.
 - **Projeler:** görevleri bir proje altında toplama ve tek sayfadan yönetme.
 - **Duyarlı tasarım:** 375 px telefondan masaüstüne kadar her ekranda çalışır: telefonda alt sekme çubuğu, tablette ikonlu kenar çubuğu, masaüstünde tam kenar çubuğu.
+- **Yüklenebilir uygulama (PWA):** Anchorly'yi tarayıcıdan ya da Ayarlar > Hakkında bölümünden yükleyebilirsin. Yüklenen uygulama, önbelleğe alınmış uygulama kabuğu sayesinde çevrimdışı da açılır (API istekleri önbelleğe alınmaz). iOS'ta ayarlar sayfası Ana Ekrana Ekle adımlarını gösterir.
 - **Sayfa adresleri:** her sayfanın kendi adresi var; tarayıcının geri tuşu ve yer imleri çalışır.
 - **Kişiselleştirme:** 7 tema (gray, purple, blue, red, green, pink, black), Türkçe ve İngilizce, üç yazı tipi (Inter, Poppins, Manrope), haftanın Pazartesi ya da Pazar başlaması.
 - **Hesap güvenliği:** hesap sayfasından onay bağlantısıyla e-posta adresi değiştirme; yeni parola bilinen bir veri sızıntısında geçiyorsa açık bir uyarı.
@@ -52,6 +53,7 @@ Anchorly, React ile geliştirdiğim bir görev ve alışkanlık panosu. Günlük
 
 - React 19
 - Vite 8
+- vite-plugin-pwa (Workbox service worker)
 - React Router 8
 - Sürükle-bırak için dnd-kit
 - Vanilla CSS (UI kütüphanesi yok)
@@ -155,7 +157,8 @@ src/
 - [x] Yasal sayfalar: gizlilik metni, kullanım koşulları ve kayıtlı onay
 - [ ] Her adrese e-posta gönderimi (doğrulanmış alan adı gerekir)
 - [ ] Klavye ve ekran okuyucu erişilebilirliği incelemesi
-- [ ] Yüklenebilir web uygulaması (PWA) ve Android uygulaması
+- [x] Çevrimdışı açılan, yüklenebilir web uygulaması (PWA)
+- [ ] Android uygulaması
 
 ---
 

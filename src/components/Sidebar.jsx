@@ -5,6 +5,7 @@ import { NAV_ICONS } from "./navIcons";
 import { routes } from "../routes";
 import Logo from "./Logo";
 import SidebarAccount from "./SidebarAccount";
+import { getNavBadgeLabel } from "./navBadgeLabel";
 
 const INDICATOR_INSET = 11;
 
@@ -125,9 +126,18 @@ function Sidebar({
                     />
                     <span className="nav-label">{label}</span>
                     {badgeCount > 0 && (
-                      <span key={badgeCount} className="nav-badge">
-                        {badgeCount}
-                      </span>
+                      <>
+                        <span
+                          key={badgeCount}
+                          className="nav-badge"
+                          aria-hidden="true"
+                        >
+                          {badgeCount}
+                        </span>
+                        <span className="visually-hidden">
+                          , {getNavBadgeLabel(t, route.key, badgeCount)}
+                        </span>
+                      </>
                     )}
                     <span className="nav-tooltip" aria-hidden="true">
                       {badgeCount > 0 ? `${label} · ${badgeCount}` : label}

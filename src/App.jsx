@@ -25,6 +25,7 @@ import TodayPage from "./pages/TodayPage";
 import { strings } from "./strings";
 import {
   routes,
+  PAGE_TITLE_ID,
   PROJECT_DETAIL_PATH,
   ARCHIVE_SERIES_PATH,
   getAuthRouteForPathname,
@@ -64,6 +65,8 @@ import DataProvider from "./data/DataProvider";
 import AuthProvider from "./auth/AuthProvider";
 import useAuth from "./auth/useAuth";
 import { isTaskOverdue, isTaskVisibleToday } from "./utils/taskHelpers";
+
+const MAIN_CONTENT_ID = "main-content";
 
 function getGreetingSegment() {
   const hour = new Date().getHours();
@@ -240,6 +243,29 @@ function AppContent() {
   useEffect(() => {
     document.title = `Anchorly — ${t[currentRoute.titleKey]}`;
   }, [t, currentRoute]);
+
+  // After a navigation that started outside the page (sidebar, bottom tabs,
+  // the browser's back button) focus goes to the new page's heading, so screen
+  // readers announce it. Focus that is already inside the page is left alone,
+  // for example the new task input after the "n" shortcut.
+  const previousPathnameRef = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPathnameRef.current === pathname) {
+      return;
+    }
+
+    previousPathnameRef.current = pathname;
+
+    const main = document.getElementById(MAIN_CONTENT_ID);
+    const active = document.activeElement;
+
+    if (main && active && active !== document.body && main.contains(active)) {
+      return;
+    }
+
+    document.getElementById(PAGE_TITLE_ID)?.focus();
+  }, [pathname]);
 
   const [newProjectTaskTitle, setNewProjectTaskTitle] = useState("");
   const todayScopedTasks = useMemo(
@@ -630,6 +656,16 @@ function AppContent() {
   return (
     <div className={`app theme-${theme}`} style={fontStyle}>
       <ToastProvider closeLabel={t.closeButton}>
+        <a
+          className="skip-link"
+          href={`#${MAIN_CONTENT_ID}`}
+          onClick={(event) => {
+            event.preventDefault();
+            document.getElementById(MAIN_CONTENT_ID)?.focus();
+          }}
+        >
+          {t.skipToContent}
+        </a>
         <StorageToasts t={t} />
         <DataErrorToasts t={t} />
         <TermsUpdateDialog t={t} />
@@ -642,7 +678,7 @@ function AppContent() {
           onToggle={sidebar.toggle}
           onNavigate={sidebar.closeOverlay}
         />
-        <main className="main-content">
+        <main id={MAIN_CONTENT_ID} className="main-content" tabIndex={-1}>
           <VerificationBanner t={t} />
           <GuestBanner t={t} />
           <SyncStatusBar t={t} />
@@ -653,7 +689,9 @@ function AppContent() {
           >
             {routeKey === "Dashboard" && <MobileBrandBar t={t} />}
             {routeKey !== "Today" && (
-              <h2 className="page-title">{t[currentRoute.titleKey]}</h2>
+              <h1 id={PAGE_TITLE_ID} className="page-title" tabIndex={-1}>
+                {t[currentRoute.titleKey]}
+              </h1>
             )}
 
             <Routes>

@@ -94,17 +94,28 @@ function ToastProvider({ children, closeLabel }) {
     [show, dismiss],
   );
 
+  const renderToast = (toast) => (
+    <ToastItem
+      key={toast.id}
+      toast={toast}
+      closeLabel={closeLabel}
+      onDismiss={dismiss}
+      onUserClose={userClose}
+    />
+  );
+
+  // Screen readers often miss a role="status" element that is inserted
+  // together with its text, so info and success toasts go into a live region
+  // that is always mounted. Errors use role="alert", which is announced on
+  // insertion, and stay outside it so they are not read twice.
   const region = (
     <div className="toast-region">
-      {toasts.map((toast) => (
-        <ToastItem
-          key={toast.id}
-          toast={toast}
-          closeLabel={closeLabel}
-          onDismiss={dismiss}
-          onUserClose={userClose}
-        />
-      ))}
+      <div className="toast-stack" aria-live="polite">
+        {toasts.filter((toast) => toast.kind !== "error").map(renderToast)}
+      </div>
+      <div className="toast-stack">
+        {toasts.filter((toast) => toast.kind === "error").map(renderToast)}
+      </div>
     </div>
   );
 

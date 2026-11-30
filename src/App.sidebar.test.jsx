@@ -196,3 +196,24 @@ describe("sidebar overlay on tablet", () => {
     expect(getSidebar()).toHaveAttribute("data-overlay", "false");
   });
 });
+
+describe("nav badges for screen readers", () => {
+  it("names the count instead of gluing the number to the label", () => {
+    renderApp("/");
+
+    expect(getSidebarLink(/^Today, \d+ tasks? left$/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Today\d/ })).toBeNull();
+  });
+
+  it("uses Turkish wording when the app is in Turkish", () => {
+    localStorage.setItem("language", JSON.stringify("tr"));
+    renderApp("/");
+
+    expect(
+      within(screen.getByRole("navigation", { name: "Ana menü" })).getByRole(
+        "link",
+        { name: /^Bugün, \d+ görev kaldı$/ },
+      ),
+    ).toBeInTheDocument();
+  });
+});

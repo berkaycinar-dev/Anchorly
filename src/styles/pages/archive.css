@@ -1,3 +1,8 @@
+/* The page's h1 sits right above, so the description needs no gap of its own. */
+.archive-page .dashboard-welcome p {
+  margin-top: 0;
+}
+
 .archive-page,
 .archive-series,
 .archive-one-time,

@@ -12,6 +12,10 @@ export const strings = {
     routineTab: "Rutin",
     moreMenu: "Diğer",
     mainNavigationLabel: "Ana menü",
+    skipToContent: "İçeriğe atla",
+    navBadgeToday: (count) => `${count} görev kaldı`,
+    navBadgeRoutine: (count) => `${count} rutin kaldı`,
+    navBadgeProjects: (count) => `${count} aktif proje`,
     sidebarCollapse: "Anchorly, kenar çubuğunu daralt",
     sidebarExpand: "Anchorly, kenar çubuğunu genişlet",
     accountMenuLabel: "hesap menüsü",
@@ -248,8 +252,6 @@ export const strings = {
     emptyTaskTitle: "Henüz görev yok",
     emptyTaskSubtitle: "Yeni bir görev ekleyerek başla.",
     completedSection: "Tamamlandı",
-
-    archivePageTitle: "Arşiv",
     archivePageDescription:
       "Bugüne kadar eklenmiş ve silinmemiş tüm görevler burada listelenir.",
     archiveTabsLabel: "Arşiv bölümleri",
@@ -317,8 +319,6 @@ export const strings = {
     oneTimeEmptySubtitle: "Filtreyi değiştirerek diğer görevlere bakabilirsin.",
     newProjectLabel: "Yeni proje",
     newProjectTaskLabel: "Yeni proje görevi",
-
-    projectsPageTitle: "Projeler",
     newProjectPlaceholder: "Yeni proje adı...",
     addProjectButton: "Proje Ekle",
     backToProjects: "← Projelere Dön",
@@ -858,6 +858,12 @@ export const strings = {
     routineTab: "Routine",
     moreMenu: "More",
     mainNavigationLabel: "Main menu",
+    skipToContent: "Skip to content",
+    navBadgeToday: (count) => `${count} ${count === 1 ? "task" : "tasks"} left`,
+    navBadgeRoutine: (count) =>
+      `${count} ${count === 1 ? "routine" : "routines"} left`,
+    navBadgeProjects: (count) =>
+      `${count} active ${count === 1 ? "project" : "projects"}`,
     sidebarCollapse: "Anchorly, collapse sidebar",
     sidebarExpand: "Anchorly, expand sidebar",
     accountMenuLabel: "account menu",
@@ -1099,8 +1105,6 @@ export const strings = {
     emptyTaskTitle: "No tasks yet",
     emptyTaskSubtitle: "Add a new task to get started.",
     completedSection: "Completed",
-
-    archivePageTitle: "Archive",
     archivePageDescription:
       "Every task you've added so far, unless deleted, is listed here.",
     archiveTabsLabel: "Archive sections",
@@ -1168,8 +1172,6 @@ export const strings = {
     oneTimeEmptySubtitle: "Change the filter to see other tasks.",
     newProjectLabel: "New project",
     newProjectTaskLabel: "New project task",
-
-    projectsPageTitle: "Projects",
     newProjectPlaceholder: "New project name...",
     addProjectButton: "Add Project",
     backToProjects: "← Back to Projects",
