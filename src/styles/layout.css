@@ -66,9 +66,16 @@
   cursor: pointer;
 }
 
+/* An h1 sized like the h2 it used to be, so the change is not visible. */
 .page-title {
-  margin-bottom: 20px;
+  margin: 0.83em 0 20px;
   color: var(--color-text-primary);
+  font-size: 1.5em;
+}
+
+/* Focused only by code after navigation; it is not a control. */
+.page-title:focus {
+  outline: none;
 }
 
 @media (min-width: 768px) {

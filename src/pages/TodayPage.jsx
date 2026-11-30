@@ -1,4 +1,5 @@
 import AddTaskBar from "../components/AddTaskBar";
+import { PAGE_TITLE_ID } from "../routes";
 import TaskDetailPanel from "../components/TaskDetailPanel";
 import TaskList from "../components/TaskList";
 import { parseLocalDate } from "../utils/dateHelpers";
@@ -43,7 +44,9 @@ function TodayPage({
       <div className="today-main">
         <header className="today-header">
           <p className="today-date">{dateText}</p>
-          <h2 className="page-title">{t.today}</h2>
+          <h1 id={PAGE_TITLE_ID} className="page-title" tabIndex={-1}>
+            {t.today}
+          </h1>
         </header>
 
         <ul className="today-stats">

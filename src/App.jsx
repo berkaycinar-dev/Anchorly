@@ -25,6 +25,7 @@ import TodayPage from "./pages/TodayPage";
 import { strings } from "./strings";
 import {
   routes,
+  PAGE_TITLE_ID,
   PROJECT_DETAIL_PATH,
   ARCHIVE_SERIES_PATH,
   getAuthRouteForPathname,
@@ -228,6 +229,29 @@ function AppContent() {
   useEffect(() => {
     document.title = `Anchorly — ${t[currentRoute.titleKey]}`;
   }, [t, currentRoute]);
+
+  // After a navigation that started outside the page (sidebar, bottom tabs,
+  // the browser's back button) focus goes to the new page's heading, so screen
+  // readers announce it. Focus that is already inside the page is left alone,
+  // for example the new task input after the "n" shortcut.
+  const previousPathnameRef = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPathnameRef.current === pathname) {
+      return;
+    }
+
+    previousPathnameRef.current = pathname;
+
+    const main = document.getElementById(MAIN_CONTENT_ID);
+    const active = document.activeElement;
+
+    if (main && active && active !== document.body && main.contains(active)) {
+      return;
+    }
+
+    document.getElementById(PAGE_TITLE_ID)?.focus();
+  }, [pathname]);
 
   const [newProjectTaskTitle, setNewProjectTaskTitle] = useState("");
   const todayScopedTasks = useMemo(
@@ -663,7 +687,9 @@ function AppContent() {
           >
             {routeKey === "Dashboard" && <MobileBrandBar t={t} />}
             {routeKey !== "Today" && (
-              <h2 className="page-title">{t[currentRoute.titleKey]}</h2>
+              <h1 id={PAGE_TITLE_ID} className="page-title" tabIndex={-1}>
+                {t[currentRoute.titleKey]}
+              </h1>
             )}
 
             <Routes>
