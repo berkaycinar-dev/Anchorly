@@ -82,6 +82,33 @@ describe("ToastProvider", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
+  it("adds info toasts to a polite live region that exists beforehand", () => {
+    const handle = renderWithToast();
+    const liveRegion = document.querySelector('[aria-live="polite"]');
+
+    expect(liveRegion).toBeInTheDocument();
+    expect(liveRegion).toBeEmptyDOMElement();
+
+    act(() => {
+      handle.current.info("Info message");
+    });
+
+    expect(document.querySelector('[aria-live="polite"]')).toBe(liveRegion);
+    expect(liveRegion).toContainElement(screen.getByRole("status"));
+  });
+
+  it("keeps error toasts out of the polite live region", () => {
+    const handle = renderWithToast();
+
+    act(() => {
+      handle.current.error("Error message");
+    });
+
+    expect(document.querySelector('[aria-live="polite"]')).not.toContainElement(
+      screen.getByRole("alert"),
+    );
+  });
+
   it("closes a toast after five seconds", () => {
     const handle = renderWithToast();
 
