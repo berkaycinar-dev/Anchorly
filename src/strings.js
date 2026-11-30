@@ -13,6 +13,9 @@ export const strings = {
     moreMenu: "Diğer",
     mainNavigationLabel: "Ana menü",
     skipToContent: "İçeriğe atla",
+    navBadgeToday: (count) => `${count} görev kaldı`,
+    navBadgeRoutine: (count) => `${count} rutin kaldı`,
+    navBadgeProjects: (count) => `${count} aktif proje`,
     sidebarCollapse: "Anchorly, kenar çubuğunu daralt",
     sidebarExpand: "Anchorly, kenar çubuğunu genişlet",
     accountMenuLabel: "hesap menüsü",
@@ -860,6 +863,11 @@ export const strings = {
     moreMenu: "More",
     mainNavigationLabel: "Main menu",
     skipToContent: "Skip to content",
+    navBadgeToday: (count) => `${count} ${count === 1 ? "task" : "tasks"} left`,
+    navBadgeRoutine: (count) =>
+      `${count} ${count === 1 ? "routine" : "routines"} left`,
+    navBadgeProjects: (count) =>
+      `${count} active ${count === 1 ? "project" : "projects"}`,
     sidebarCollapse: "Anchorly, collapse sidebar",
     sidebarExpand: "Anchorly, expand sidebar",
     accountMenuLabel: "account menu",
