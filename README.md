@@ -33,6 +33,7 @@ Anchorly is a task and habit dashboard built with React. Daily tasks, routines, 
 - **Archive:** browse all your tasks and filter them by status and date range.
 - **Projects:** group tasks under a project and manage them from one page.
 - **Responsive layout:** works from 375 px phones to desktop screens: a bottom tab bar on phones, an icon sidebar on tablets and the full sidebar on desktop.
+- **Installable app (PWA):** install Anchorly from the browser or from Settings > About. The installed app opens offline from a cached app shell (API calls are never cached), and on iOS the settings page explains Add to Home Screen.
 - **Page addresses:** every page has its own URL, so the browser's back button and bookmarks work.
 - **Personalisation:** 7 themes (gray, purple, blue, red, green, pink, black), Turkish and English, three fonts (Inter, Poppins, Manrope), week starting on Monday or Sunday.
 - **Account security:** change the email address from the account page with a confirmation link, and get a clear message when a new password appears in a known data breach.
@@ -52,6 +53,7 @@ Anchorly is a task and habit dashboard built with React. Daily tasks, routines, 
 
 - React 19
 - Vite 8
+- vite-plugin-pwa (Workbox service worker)
 - React Router 8
 - dnd-kit for drag and drop
 - Vanilla CSS (no UI library)
@@ -155,7 +157,8 @@ src/
 - [x] Legal pages: privacy notice, terms of use and recorded consent
 - [ ] Email delivery to every address (needs a verified domain)
 - [ ] Keyboard and screen reader accessibility review
-- [ ] Installable web app (PWA) and Android app
+- [x] Installable web app (PWA) with an offline app shell
+- [ ] Android app
 
 ---
 
