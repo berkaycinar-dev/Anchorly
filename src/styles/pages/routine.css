@@ -705,7 +705,7 @@
   min-height: 76px;
   padding: var(--space-3) var(--space-4);
   box-sizing: border-box;
-  border: 1.5px dashed var(--color-border);
+  border: 1.5px dashed var(--color-border-input);
   border-radius: var(--radius-lg);
   background-color: transparent;
   transition: border-color var(--duration-fast) ease;

@@ -5,7 +5,7 @@
   width: 20px;
   height: 20px;
   margin: 0;
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-border-input);
   border-radius: var(--radius-sm);
   background-color: transparent;
   cursor: pointer;
