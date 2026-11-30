@@ -713,6 +713,7 @@
 
 .routine-add-tile:focus-within {
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
 }
 
 .routine-add-tile-icon {

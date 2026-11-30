@@ -82,6 +82,7 @@
 
 .add-task-bar:focus-within {
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
 }
 
 .add-task-bar-submit {
@@ -450,6 +451,13 @@
   font-size: var(--text-md);
 }
 
+/* The input has no frame of its own, so the ring goes around the whole row. */
+.task-detail-panel .task-step-form:focus-within {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
 .task-detail-row {
   display: grid;
   grid-template-columns: 24px 72px minmax(0, 1fr);
@@ -502,6 +510,12 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   color: var(--color-text-secondary);
+}
+
+/* The textarea has no outline; the note box shows focus instead. */
+.task-detail-note:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
 }
 
 .task-detail-description {
