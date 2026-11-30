@@ -16,6 +16,30 @@
   padding: 16px 16px calc(16px + var(--bottom-nav-height));
 }
 
+/* Focused only as the skip link's target; a ring around the whole page would be noise. */
+.main-content:focus {
+  outline: none;
+}
+
+/* Off screen until a keyboard user tabs to it as the first stop on the page. */
+.skip-link {
+  position: absolute;
+  top: calc(var(--safe-area-top) + 8px);
+  left: calc(var(--safe-area-left) + 8px);
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transform: translateY(calc(-100% - 16px - var(--safe-area-top)));
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
 .header {
   display: flex;
   justify-content: space-between;

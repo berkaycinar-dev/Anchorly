@@ -64,6 +64,8 @@ import AuthProvider from "./auth/AuthProvider";
 import useAuth from "./auth/useAuth";
 import { isTaskVisibleToday } from "./utils/taskHelpers";
 
+const MAIN_CONTENT_ID = "main-content";
+
 function getGreetingSegment() {
   const hour = new Date().getHours();
 
@@ -628,6 +630,16 @@ function AppContent() {
   return (
     <div className={`app theme-${theme}`} style={fontStyle}>
       <ToastProvider closeLabel={t.closeButton}>
+        <a
+          className="skip-link"
+          href={`#${MAIN_CONTENT_ID}`}
+          onClick={(event) => {
+            event.preventDefault();
+            document.getElementById(MAIN_CONTENT_ID)?.focus();
+          }}
+        >
+          {t.skipToContent}
+        </a>
         <StorageToasts t={t} />
         <DataErrorToasts t={t} />
         <TermsUpdateDialog t={t} />
@@ -640,7 +652,7 @@ function AppContent() {
           onToggle={sidebar.toggle}
           onNavigate={sidebar.closeOverlay}
         />
-        <main className="main-content">
+        <main id={MAIN_CONTENT_ID} className="main-content" tabIndex={-1}>
           <VerificationBanner t={t} />
           <GuestBanner t={t} />
           <SyncStatusBar t={t} />
