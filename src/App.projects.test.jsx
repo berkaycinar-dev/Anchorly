@@ -503,6 +503,81 @@ describe("App archiving a project", () => {
   });
 });
 
+describe("App renaming a project", () => {
+  function getStoredName() {
+    return JSON.parse(localStorage.getItem("projects"))[0].name;
+  }
+
+  it("saves the new name with Enter and shows it everywhere", async () => {
+    const user = userEvent.setup();
+    seed([]);
+    renderApp(`/projects/${PROJECT_ID}`);
+
+    await user.click(
+      screen.getByRole("button", { name: "Rename project Project 1" }),
+    );
+    const input = screen.getByRole("textbox", { name: "Project name" });
+
+    expect(input).toHaveFocus();
+    await user.clear(input);
+    await user.type(input, "  Launch plan  {Enter}");
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Launch plan" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /^Launch plan/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Rename project Launch plan" }),
+    ).toHaveFocus();
+    expect(getStoredName()).toBe("Launch plan");
+  });
+
+  it("keeps the old name on Escape or when the name is left empty", async () => {
+    const user = userEvent.setup();
+    seed([]);
+    renderApp(`/projects/${PROJECT_ID}`);
+    const renameButton = () =>
+      screen.getByRole("button", { name: "Rename project Project 1" });
+
+    await user.click(renameButton());
+    await user.type(
+      screen.getByRole("textbox", { name: "Project name" }),
+      " draft{Escape}",
+    );
+
+    expect(renameButton()).toHaveFocus();
+    expect(getStoredName()).toBe("Project 1");
+
+    await user.click(renameButton());
+    await user.clear(screen.getByRole("textbox", { name: "Project name" }));
+    await user.keyboard("{Enter}");
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Project 1" }),
+    ).toBeInTheDocument();
+    expect(getStoredName()).toBe("Project 1");
+  });
+
+  it("saves the name when the field loses focus", async () => {
+    const user = userEvent.setup();
+    seed([]);
+    renderApp(`/projects/${PROJECT_ID}`);
+
+    await user.click(
+      screen.getByRole("button", { name: "Rename project Project 1" }),
+    );
+    await user.type(
+      screen.getByRole("textbox", { name: "Project name" }),
+      " v2",
+    );
+    await user.tab();
+
+    expect(getStoredName()).toBe("Project 1 v2");
+  });
+});
+
 describe("App picking a project color", () => {
   it("saves the picked color and shows it in the list and the header", async () => {
     const user = userEvent.setup();

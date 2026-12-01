@@ -377,6 +377,8 @@ export const strings = {
     archiveProjectAction: (name) => `${name} projesini arşivle`,
     unarchiveProjectAction: (name) => `${name} projesini arşivden çıkar`,
     deleteProjectAction: (name) => `${name} projesini sil`,
+    renameProjectAction: (name) => `${name} projesini yeniden adlandır`,
+    projectNameLabel: "Proje adı",
     selectProjectTitle: "Bir proje seç",
     selectProjectSubtitle:
       "Soldaki listeden bir proje seç ya da yeni bir proje oluştur.",
@@ -1249,6 +1251,8 @@ export const strings = {
     archiveProjectAction: (name) => `Archive project ${name}`,
     unarchiveProjectAction: (name) => `Unarchive project ${name}`,
     deleteProjectAction: (name) => `Delete project ${name}`,
+    renameProjectAction: (name) => `Rename project ${name}`,
+    projectNameLabel: "Project name",
     selectProjectTitle: "Select a project",
     selectProjectSubtitle:
       "Pick a project from the list on the left or create a new one.",
