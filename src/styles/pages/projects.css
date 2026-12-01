@@ -28,6 +28,50 @@
   --project-color-bg: var(--color-category-other-bg);
 }
 
+/* Project-only colors: light values first, then the dark themes. */
+[data-color="red"] {
+  --project-color: #b91c1c;
+  --project-color-bg: #fee2e2;
+}
+
+[data-color="pink"] {
+  --project-color: #be185d;
+  --project-color-bg: #fce7f3;
+}
+
+[data-color="yellow"] {
+  --project-color: #a16207;
+  --project-color-bg: #fef9c3;
+}
+
+[data-color="indigo"] {
+  --project-color: #4338ca;
+  --project-color-bg: #e0e7ff;
+}
+
+:is(.theme-purple, .theme-blue, .theme-green, .theme-black) [data-color="red"] {
+  --project-color: #fca5a5;
+  --project-color-bg: rgba(239, 68, 68, 0.18);
+}
+
+:is(.theme-purple, .theme-blue, .theme-green, .theme-black)
+  [data-color="pink"] {
+  --project-color: #f9a8d4;
+  --project-color-bg: rgba(236, 72, 153, 0.18);
+}
+
+:is(.theme-purple, .theme-blue, .theme-green, .theme-black)
+  [data-color="yellow"] {
+  --project-color: #fde047;
+  --project-color-bg: rgba(234, 179, 8, 0.18);
+}
+
+:is(.theme-purple, .theme-blue, .theme-green, .theme-black)
+  [data-color="indigo"] {
+  --project-color: #a5b4fc;
+  --project-color-bg: rgba(99, 102, 241, 0.2);
+}
+
 .projects-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -251,17 +295,17 @@ button.project-avatar[aria-expanded="true"] {
   position: relative;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
 .project-color-swatch::before {
   content: "";
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
   background-color: var(--project-color);
 }
 

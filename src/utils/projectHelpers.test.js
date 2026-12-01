@@ -200,6 +200,18 @@ describe("getProjectColorKey", () => {
 
     expect(colors.size).toBeGreaterThan(1);
   });
+
+  it("never auto-assigns a project-only color", () => {
+    const colors = new Set(
+      Array.from({ length: 200 }, (_, index) =>
+        getProjectColorKey(`id-${index}`),
+      ),
+    );
+
+    for (const color of ["red", "pink", "yellow", "indigo"]) {
+      expect(colors).not.toContain(color);
+    }
+  });
 });
 
 describe("getProjectColor", () => {
@@ -207,6 +219,10 @@ describe("getProjectColor", () => {
 
   it("uses the color the user picked", () => {
     expect(getProjectColor({ id, color: "health" })).toBe("health");
+  });
+
+  it("accepts the project-only colors", () => {
+    expect(getProjectColor({ id, color: "indigo" })).toBe("indigo");
   });
 
   it("falls back to the id-based color when none was picked", () => {
