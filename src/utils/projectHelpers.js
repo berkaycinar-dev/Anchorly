@@ -1,10 +1,20 @@
-export const PROJECT_COLOR_KEYS = [
+// Projects without a picked color get one of these from their id. The list
+// must not change, or every such project would switch color.
+const AUTO_COLOR_KEYS = [
   "work",
   "growth",
   "health",
   "personal",
   "project",
   "other",
+];
+
+export const PROJECT_COLOR_KEYS = [
+  ...AUTO_COLOR_KEYS,
+  "red",
+  "pink",
+  "yellow",
+  "indigo",
 ];
 
 export const BOARD_DONE_LIMIT = 3;
@@ -16,7 +26,7 @@ export function getProjectColorKey(projectId) {
     hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
   }
 
-  return PROJECT_COLOR_KEYS[hash % PROJECT_COLOR_KEYS.length];
+  return AUTO_COLOR_KEYS[hash % AUTO_COLOR_KEYS.length];
 }
 
 // A color the user picked wins; projects without one keep their id-based color.
