@@ -331,6 +331,33 @@ button.project-avatar[aria-expanded="true"] {
   overflow-wrap: anywhere;
 }
 
+.project-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.project-name-edit {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+}
+
+.project-name-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+
 .project-heading p {
   margin: 2px 0 0;
   font-size: var(--text-sm);

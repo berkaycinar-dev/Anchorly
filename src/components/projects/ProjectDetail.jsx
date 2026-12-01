@@ -15,6 +15,7 @@ import AddTaskBar from "../AddTaskBar";
 import TaskList from "../TaskList";
 import ProjectBoard from "./ProjectBoard";
 import ProjectColorPicker from "./ProjectColorPicker";
+import ProjectNameEditor from "./ProjectNameEditor";
 import {
   CATEGORY_OPTIONS,
   getCategoryLabel,
@@ -106,7 +107,11 @@ function ProjectDetail({
         </button>
 
         <div className="project-heading">
-          <h2>{project.name}</h2>
+          <ProjectNameEditor
+            name={project.name}
+            onRename={(name) => updateProject(project.id, { name })}
+            t={t}
+          />
           <p>{dueText}</p>
         </div>
 
