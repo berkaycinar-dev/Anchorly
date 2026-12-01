@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   filterTasksByCategory,
   getOpenTaskCount,
+  getProjectColor,
   getProjectColorKey,
   getProjectInitial,
   getProjectProgress,
@@ -198,6 +199,24 @@ describe("getProjectColorKey", () => {
     );
 
     expect(colors.size).toBeGreaterThan(1);
+  });
+});
+
+describe("getProjectColor", () => {
+  const id = "678e4529-fa35-432c-8baa-6a1298ba43f1";
+
+  it("uses the color the user picked", () => {
+    expect(getProjectColor({ id, color: "health" })).toBe("health");
+  });
+
+  it("falls back to the id-based color when none was picked", () => {
+    expect(getProjectColor({ id })).toBe(getProjectColorKey(id));
+  });
+
+  it("falls back to the id-based color for an unknown color", () => {
+    expect(getProjectColor({ id, color: "#ff0000" })).toBe(
+      getProjectColorKey(id),
+    );
   });
 });
 

@@ -19,6 +19,13 @@ export function getProjectColorKey(projectId) {
   return PROJECT_COLOR_KEYS[hash % PROJECT_COLOR_KEYS.length];
 }
 
+// A color the user picked wins; projects without one keep their id-based color.
+export function getProjectColor(project) {
+  return PROJECT_COLOR_KEYS.includes(project.color)
+    ? project.color
+    : getProjectColorKey(project.id);
+}
+
 export function getProjectInitial(name) {
   const trimmed = name.trim();
 

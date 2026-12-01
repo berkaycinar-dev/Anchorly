@@ -14,13 +14,14 @@ import Icon from "../Icon";
 import AddTaskBar from "../AddTaskBar";
 import TaskList from "../TaskList";
 import ProjectBoard from "./ProjectBoard";
+import ProjectColorPicker from "./ProjectColorPicker";
 import {
   CATEGORY_OPTIONS,
   getCategoryLabel,
 } from "../../utils/categoryHelpers";
 import {
   filterTasksByCategory,
-  getProjectColorKey,
+  getProjectColor,
   getProjectInitial,
   getProjectProgress,
 } from "../../utils/projectHelpers";
@@ -46,6 +47,7 @@ function ProjectDetail({
   const [view, setView] = useState("board");
   const [category, setCategory] = useState("all");
   const [isTaskFormOpen, setIsTaskFormOpen] = useState(false);
+  const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
   const addTaskButtonRef = useRef(null);
   const shouldRestoreFocusRef = useRef(false);
 
@@ -63,7 +65,7 @@ function ProjectDetail({
 
   const progress = getProjectProgress(tasks);
   const visibleTasks = filterTasksByCategory(tasks, category);
-  const colorKey = getProjectColorKey(project.id);
+  const colorKey = getProjectColor(project);
 
   const dueText = project.dueDate
     ? `${t.projectDueOn(formatLongDate(project.dueDate, t.dateLocale))} · ${t.projectDaysLeft(getDaysFromToday(project.dueDate, today))}`
@@ -91,13 +93,17 @@ function ProjectDetail({
       </button>
 
       <header className="project-detail-header">
-        <div
+        <button
+          type="button"
           className="project-avatar"
           data-color={colorKey}
-          aria-hidden="true"
+          aria-label={t.projectColorButton(project.name)}
+          aria-expanded={isColorPickerOpen}
+          title={t.projectColorButton(project.name)}
+          onClick={() => setIsColorPickerOpen((open) => !open)}
         >
-          {getProjectInitial(project.name)}
-        </div>
+          <span aria-hidden="true">{getProjectInitial(project.name)}</span>
+        </button>
 
         <div className="project-heading">
           <h2>{project.name}</h2>
@@ -151,6 +157,15 @@ function ProjectDetail({
           </div>
         </div>
       </header>
+
+      {isColorPickerOpen && (
+        <ProjectColorPicker
+          projectId={project.id}
+          value={colorKey}
+          onChange={(color) => updateProject(project.id, { color })}
+          t={t}
+        />
+      )}
 
       <div className="project-toolbar">
         <div

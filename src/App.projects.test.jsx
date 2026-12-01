@@ -503,6 +503,55 @@ describe("App archiving a project", () => {
   });
 });
 
+describe("App picking a project color", () => {
+  it("saves the picked color and shows it in the list and the header", async () => {
+    const user = userEvent.setup();
+    seed([]);
+    renderApp(`/projects/${PROJECT_ID}`);
+
+    const colorButton = screen.getByRole("button", {
+      name: "Change the color of Project 1",
+    });
+
+    expect(
+      screen.queryByRole("group", { name: "Project color" }),
+    ).not.toBeInTheDocument();
+
+    await user.click(colorButton);
+
+    expect(colorButton).toHaveAttribute("aria-expanded", "true");
+    // Pick a color other than the id-based default so the click is a real change.
+    expect(colorButton).not.toHaveAttribute("data-color", "personal");
+    await user.click(screen.getByRole("radio", { name: "Orange" }));
+
+    expect(screen.getByRole("radio", { name: "Orange" })).toBeChecked();
+    expect(colorButton).toHaveAttribute("data-color", "personal");
+    expect(
+      screen
+        .getByRole("link", { name: /^Project 1/ })
+        .querySelector(".project-dot"),
+    ).toHaveAttribute("data-color", "personal");
+    expect(JSON.parse(localStorage.getItem("projects"))[0].color).toBe(
+      "personal",
+    );
+  });
+
+  it("keeps a picked color after the app reloads", () => {
+    seed(
+      [],
+      [
+        { id: PROJECT_ID, name: "Project 1", color: "growth" },
+        { id: OTHER_PROJECT_ID, name: "Project 2" },
+      ],
+    );
+    renderApp(`/projects/${PROJECT_ID}`);
+
+    expect(
+      screen.getByRole("button", { name: "Change the color of Project 1" }),
+    ).toHaveAttribute("data-color", "growth");
+  });
+});
+
 describe("App deleting a project from its page", () => {
   it("returns to the project list and removes the project", async () => {
     const user = userEvent.setup();
