@@ -80,6 +80,29 @@ describe("api projects repository", () => {
     });
   });
 
+  it("sends the color when it updates a project's color", async () => {
+    const { client, repository } = createSubject();
+    await repository.start();
+
+    await repository.update(FIRST.id, { color: "indigo" });
+
+    expect(client.calls.at(-1)).toEqual({
+      method: "PATCH",
+      path: `/projects/${FIRST.id}`,
+      body: { color: "indigo" },
+    });
+    expect(repository.getSnapshot()[0].color).toBe("indigo");
+  });
+
+  it("sends the color with a new project that has one", async () => {
+    const { client, repository } = createSubject();
+    await repository.start();
+
+    await repository.create({ ...NEW_PROJECT, color: "red", archived: false });
+
+    expect(client.calls.at(-1).body).toEqual({ ...NEW_PROJECT, color: "red" });
+  });
+
   it("sends nothing for a change the server does not store", async () => {
     const { client, repository } = createSubject();
     await repository.start();

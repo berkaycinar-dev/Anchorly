@@ -2,6 +2,17 @@ import createOptimisticStore from "./createOptimisticStore";
 
 const PROJECTS_PATH = "/projects";
 
+// The project fields the server stores; the rest stay on this device.
+const SERVER_FIELDS = ["name", "color"];
+
+function pickServerFields(changes) {
+  return Object.fromEntries(
+    SERVER_FIELDS.filter((field) => Object.hasOwn(changes, field)).map(
+      (field) => [field, changes[field]],
+    ),
+  );
+}
+
 function overlay(projects, serverProject) {
   return projects.map((project) =>
     project.id === serverProject.id
@@ -26,7 +37,7 @@ export default function createApiProjectsRepository({ client }) {
         apply: (projects) => [...projects, project],
         send: () =>
           client.request("POST", PROJECTS_PATH, {
-            body: { id: project.id, name: project.name },
+            body: { id: project.id, ...pickServerFields(project) },
           }),
         settle: overlay,
       })
@@ -38,7 +49,8 @@ export default function createApiProjectsRepository({ client }) {
       return Promise.resolve(null);
     }
 
-    const sendsName = Object.hasOwn(changes, "name");
+    const serverChanges = pickServerFields(changes);
+    const sendsChanges = Object.keys(serverChanges).length > 0;
 
     return store
       .mutate({
@@ -46,10 +58,10 @@ export default function createApiProjectsRepository({ client }) {
           projects.map((project) =>
             project.id === id ? { ...project, ...changes, id } : project,
           ),
-        send: sendsName
+        send: sendsChanges
           ? () =>
               client.request("PATCH", `${PROJECTS_PATH}/${id}`, {
-                body: { name: changes.name },
+                body: serverChanges,
               })
           : undefined,
         settle: overlay,
