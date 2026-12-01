@@ -4,6 +4,7 @@ import {
   initialRoutines,
 } from "../../constants/initialData";
 import { getRoutineIdFromKey } from "../../utils/dateHelpers";
+import { PROJECT_COLOR_KEYS } from "../../utils/projectHelpers";
 
 export const IMPORT_LIMITS = Object.freeze({
   projects: 500,
@@ -197,7 +198,15 @@ function readProjects(projects, keptTasks) {
         readText(project.name, 100) !== "" &&
         (!isDemoProject(project) || referencedIds.has(project.id)),
     )
-    .map((project) => ({ id: project.id, name: readText(project.name, 100) }));
+    .map((project) => {
+      const imported = { id: project.id, name: readText(project.name, 100) };
+
+      if (PROJECT_COLOR_KEYS.includes(project.color)) {
+        imported.color = project.color;
+      }
+
+      return imported;
+    });
 
   return keepFirstOfEachId(sanitized);
 }

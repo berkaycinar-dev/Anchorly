@@ -288,6 +288,20 @@ describe("buildImportPayload", () => {
       ]);
     });
 
+    it("carries a known project color and drops an unknown one", () => {
+      const result = build({
+        projects: [
+          { ...initialProjects[0], name: "Picked", color: "indigo" },
+          { ...initialProjects[1], name: "Odd", color: "#ff0000" },
+        ],
+      });
+
+      expect(result.payload.projects).toEqual([
+        { id: initialProjects[0].id, name: "Picked", color: "indigo" },
+        { id: initialProjects[1].id, name: "Odd" },
+      ]);
+    });
+
     it("keeps a demo routine that has checks", () => {
       const demoRoutine = initialRoutines[0];
 

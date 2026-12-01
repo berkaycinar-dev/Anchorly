@@ -216,7 +216,7 @@ export default function createFakeApiClient({
       const existing = list.find((item) => item.id === body.id);
 
       if (!existing) {
-        list.push({ id: body.id, [field]: name });
+        list.push({ ...body, [field]: name });
 
         return clone(list.at(-1));
       }
@@ -235,7 +235,11 @@ export default function createFakeApiClient({
     }
 
     if (method === "PATCH") {
-      list[index][field] = body[field].trim();
+      Object.assign(list[index], body);
+
+      if (Object.hasOwn(body, field)) {
+        list[index][field] = body[field].trim();
+      }
 
       return clone(list[index]);
     }
