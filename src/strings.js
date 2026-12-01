@@ -330,6 +330,16 @@ export const strings = {
     projectListLabel: "Proje listesi",
     projectOpenTasksAria: (count) => `${count} açık görev`,
     projectArchivedMark: "Arşivlendi",
+    projectColorButton: (name) => `${name} projesinin rengini değiştir`,
+    projectColorLegend: "Proje rengi",
+    projectColorNames: {
+      work: "Mavi",
+      growth: "Mor",
+      health: "Yeşil",
+      personal: "Turuncu",
+      project: "Turkuaz",
+      other: "Gri",
+    },
     projectDueOn: (date) => `Bitiş ${date}`,
     projectNoDueDate: "Bitiş tarihi yok",
     projectDaysLeft: (days) => {
@@ -1184,6 +1194,16 @@ export const strings = {
     projectOpenTasksAria: (count) =>
       count === 1 ? "1 open task" : `${count} open tasks`,
     projectArchivedMark: "Archived",
+    projectColorButton: (name) => `Change the color of ${name}`,
+    projectColorLegend: "Project color",
+    projectColorNames: {
+      work: "Blue",
+      growth: "Purple",
+      health: "Green",
+      personal: "Orange",
+      project: "Teal",
+      other: "Gray",
+    },
     projectDueOn: (date) => `Due ${date}`,
     projectNoDueDate: "No due date",
     projectDaysLeft: (days) => {

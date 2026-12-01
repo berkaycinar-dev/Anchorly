@@ -6,7 +6,7 @@ import DateField from "../DateField";
 import { getProjectPath } from "../../routes";
 import {
   getOpenTaskCount,
-  getProjectColorKey,
+  getProjectColor,
   splitProjects,
 } from "../../utils/projectHelpers";
 
@@ -22,7 +22,7 @@ function ProjectListItem({ project, tasks, isSelected, t }) {
       >
         <span
           className="project-dot"
-          data-color={getProjectColorKey(project.id)}
+          data-color={getProjectColor(project)}
           aria-hidden="true"
         />
         <span className="project-item-name">{project.name}</span>
