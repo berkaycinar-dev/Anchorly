@@ -7,7 +7,7 @@
 ![Vitest](https://img.shields.io/badge/Tested%20with-Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Storage](https://img.shields.io/badge/Data-Stored%20in%20browser-orange)
 
-Anchorly is a task and habit dashboard built with React. Daily tasks, routines, a calendar and projects live in one place, and without an account your data never leaves your browser. With an account it is stored on the server and follows you across devices.
+Anchorly is a task and habit dashboard built with React. Daily tasks, routines, a calendar and projects live in one place, and without an account the data never leaves the browser. With an account it is stored on the server and synced across devices.
 
 **Live demo:** https://anchorly-app.vercel.app/
 
@@ -30,22 +30,22 @@ Anchorly is a task and habit dashboard built with React. Daily tasks, routines, 
 - **Drag and drop:** reorder active tasks with the mouse, by long-pressing on touch screens, or with the keyboard.
 - **Daily Routine:** habit tracking in a monthly table with month navigation. On phones, a day strip with routine cards.
 - **Calendar:** month and week views, with quick add on any day. On phones, a day picker with an agenda list.
-- **Archive:** browse all your tasks and filter them by status and date range.
+- **Archive:** a list of all tasks, filtered by status and date range.
 - **Projects:** group tasks under a project and manage them from one page.
 - **Responsive layout:** works from 375 px phones to desktop screens: a bottom tab bar on phones, an icon sidebar on tablets and the full sidebar on desktop.
-- **Installable app (PWA):** install Anchorly from the browser or from Settings > About. The installed app opens offline from a cached app shell (API calls are never cached), and on iOS the settings page explains Add to Home Screen.
+- **Installable app (PWA):** Anchorly can be installed from the browser or from Settings > About. The installed app opens offline from a cached app shell (API calls are never cached), and on iOS the settings page explains Add to Home Screen.
 - **Page addresses:** every page has its own URL, so the browser's back button and bookmarks work.
 - **Personalisation:** 7 themes (gray, purple, blue, red, green, pink, black), Turkish and English, three fonts (Inter, Poppins, Manrope), week starting on Monday or Sunday.
 - **Account security:** change the email address from the account page with a confirmation link, and get a clear message when a new password appears in a known data breach.
 - **Security headers:** the site is served with a strict Content Security Policy (scripts, styles and connections only from the site itself), no framing, `nosniff` and a narrow `Permissions-Policy`. Fonts are bundled with the app, so no request goes to Google Fonts.
 - **Legal pages:** a privacy notice (with the KVKK information notice) and terms of use at `/privacy` and `/terms`, in Turkish and English, open to everyone. Sign-up needs a consent checkbox, and signed-in users are asked again when the terms change.
 - **Keyboard shortcut:** press `n` outside a text field to jump to Today and focus the new task input.
-- **Correct local dates:** "today" follows your local time zone and refreshes itself at midnight.
+- **Correct local dates:** "today" follows the local time zone and refreshes itself at midnight.
 - **Data safety:**
   - A corrupt value in `localStorage` does not crash the app. It is kept under a `:corrupt` key and the app falls back to defaults.
-  - A banner warns you when the browser storage is full or unavailable.
+  - A banner appears when the browser storage is full or unavailable.
   - Data saved by older versions (numeric ids) is migrated to UUIDs automatically on startup.
-- **Demo data:** on the first launch you get a few sample tasks dated relative to today, so the app is never empty.
+- **Demo data:** the first launch adds a few sample tasks dated relative to today, so the app is never empty.
 
 ---
 
@@ -107,21 +107,31 @@ Tests run with the time zone fixed to `Europe/Istanbul`, so date logic is tested
 
 ```text
 src/
-├── components/     AddTaskForm, BottomNav, CalendarAgenda, DateField,
-│                   Header, Logo, NavIcon, RoutineDayView, Sidebar,
-│                   StatCard, StorageToasts, TaskDetailModal, TaskList,
-│                   toast/ (ToastProvider)
-├── constants/      initialData.js (demo data), settings.js (themes, defaults)
+├── components/     AddTaskBar, BottomNav, CalendarAgenda, DateField,
+│   │               Header, Icon (+ navIcons), Logo, MobileBrandBar,
+│   │               RoutineDayView, Sidebar, StorageToasts,
+│   │               TaskDetailModal, TaskDetailPanel, TaskList, TimeField
+│   ├── dashboard/  dashboard cards and the card editor
+│   ├── account/, archive/, auth/, calendar/, data/, legal/,
+│   │   projects/, routine/, settings/, taskDetail/
+│   │               page and section components
+│   ├── toast/      ToastProvider
+│   └── ui/         Alert, Button, Card, TextField
+├── constants/      initialData.js (demo data), settings.js (themes, defaults),
+│                   dashboardCards.js, legal.js
 ├── auth/           AuthProvider, useAuth, cross-tab channel
 ├── data/           DataProvider, useRepository, useRepositorySnapshot
 │   ├── api/        API client (token refresh), auth API calls
 │   ├── contracts/  contract tests every repository must pass
-│   └── local/      localStorage repositories, migrations, storage status
+│   ├── local/      localStorage repositories, migrations, storage status
+│   ├── localImport/ moving browser data into an account
+│   └── outbox/     queue of changes made while offline
 ├── hooks/          useProjects, useRoutines, useSettings, useTasks,
-│                   useToday
+│                   useToday, useDragSensors, useMediaQuery, useSidebar
 ├── lib/            id.js
-├── pages/          Dashboard, Today, DailyRoutine, Calendar,
-│                   Archive, Projects, Settings
+├── pages/          Dashboard, Today, DailyRoutine, Calendar, Archive,
+│                   Projects, Settings, Account, Legal, sign-in and sign-up pages
+├── pwa/            install prompt (useInstallPrompt), useThemeColor
 ├── styles/         tokens.css (the seven themes), base, layout,
 │                   components/, pages/
 ├── test/           test setup and fixtures
