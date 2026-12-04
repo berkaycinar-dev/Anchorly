@@ -1,7 +1,8 @@
 import { useId, useState } from "react";
-import { Info, Languages, Palette, User } from "lucide-react";
+import { Info, KeyRound, Languages, Palette, User } from "lucide-react";
 import { Link } from "react-router";
 import Icon from "../components/Icon";
+import AccessTokensPanel from "../components/settings/AccessTokensPanel";
 import AccountPanel from "../components/settings/AccountPanel";
 import InstallAppRow from "../components/settings/InstallAppRow";
 import SegmentedOptions from "../components/settings/SegmentedOptions";
@@ -36,6 +37,9 @@ export default function SettingsPage({
     { id: "look", label: t.settingsCategoryLook, icon: Palette },
     { id: "region", label: t.settingsCategoryRegion, icon: Languages },
     { id: "about", label: t.settingsCategoryAbout, icon: Info },
+    ...(status === AUTH_STATUS.signedIn
+      ? [{ id: "tokens", label: t.settingsCategoryTokens, icon: KeyRound }]
+      : []),
   ];
 
   const activeId = categories.some(
@@ -88,6 +92,10 @@ export default function SettingsPage({
 
           {activeId === "account" && (
             <AccountPanel t={t} user={user} logout={logout} />
+          )}
+
+          {activeId === "tokens" && (
+            <AccessTokensPanel t={t} language={language} />
           )}
 
           {activeId === "look" && (
