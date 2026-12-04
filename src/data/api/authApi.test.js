@@ -279,6 +279,25 @@ describe("createAuthApi", () => {
     expect(client.request).toHaveBeenCalledWith("DELETE", "/me/sessions/a%2Fb");
   });
 
+  it("lists, creates and revokes personal access tokens", async () => {
+    const client = createFakeClient();
+    const api = createAuthApi(client);
+
+    await api.listAccessTokens();
+    await api.createAccessToken({
+      name: "Claude Code",
+      scopes: ["tasks:read"],
+      expiresInDays: 30,
+    });
+    await api.revokeAccessToken("a/b");
+
+    expect(client.request).toHaveBeenCalledWith("GET", "/me/tokens");
+    expect(client.request).toHaveBeenCalledWith("POST", "/me/tokens", {
+      body: { name: "Claude Code", scopes: ["tasks:read"], expiresInDays: 30 },
+    });
+    expect(client.request).toHaveBeenCalledWith("DELETE", "/me/tokens/a%2Fb");
+  });
+
   it("revokes the other sessions", async () => {
     const client = createFakeClient();
 

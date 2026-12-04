@@ -129,6 +129,23 @@ export default function createAuthApi(client) {
       await client.request("DELETE", "/me/sessions");
     },
 
+    listAccessTokens() {
+      return client.request("GET", "/me/tokens");
+    },
+
+    createAccessToken({ name, scopes, expiresInDays }) {
+      return client.request("POST", "/me/tokens", {
+        body: { name, scopes, expiresInDays },
+      });
+    },
+
+    async revokeAccessToken(tokenId) {
+      await client.request(
+        "DELETE",
+        `/me/tokens/${encodeURIComponent(tokenId)}`,
+      );
+    },
+
     exportData() {
       return client.request("GET", "/me/export", {
         timeoutMs: EXPORT_TIMEOUT_MS,
