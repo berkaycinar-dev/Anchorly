@@ -1,18 +1,20 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { CircleAlert, Copy, KeyRound } from "lucide-react";
+import { CircleAlert, KeyRound } from "lucide-react";
 import describeAuthError from "../../auth/authErrors";
 import useAuth from "../../auth/useAuth";
 import {
   ACCESS_TOKEN_EXPIRY_DAYS,
   ACCESS_TOKEN_SCOPES,
   DEFAULT_ACCESS_TOKEN_EXPIRY_DAYS,
-  MAX_ACTIVE_ACCESS_TOKENS,
 } from "../../constants/accessTokens";
 import Icon from "../Icon";
 import { useToast } from "../toast/useToast";
 import Alert from "../ui/Alert";
 import Button from "../ui/Button";
 import TextField from "../ui/TextField";
+import ConnectClaude from "./ConnectClaude";
+import CopyField from "./CopyField";
+import describeCreateError from "./describeCreateError";
 
 const NEVER = "never";
 
@@ -22,36 +24,13 @@ function formatDate(value, language) {
   );
 }
 
-function describeCreateError(error, t) {
-  if (error?.code === "TOKEN_LIMIT_REACHED") {
-    return {
-      tone: "danger",
-      message: t.tokensLimitReached(MAX_ACTIVE_ACCESS_TOKENS),
-    };
-  }
-
-  return describeAuthError(error, t).alert;
-}
-
 function CreatedToken({ t, created, onDone }) {
-  const toast = useToast();
   const headingRef = useRef(null);
-  const inputRef = useRef(null);
   const headingId = useId();
 
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(created.token);
-      toast.success(t.tokensCopied);
-    } catch {
-      inputRef.current?.select();
-      toast.error(t.tokensCopyFailed);
-    }
-  }
 
   return (
     <div
@@ -68,22 +47,13 @@ function CreatedToken({ t, created, onDone }) {
         {t.tokensCreatedTitle}
       </h4>
       <Alert tone="warning">{t.tokensCreatedWarning}</Alert>
-      <div className="tokens-value-row">
-        <input
-          ref={inputRef}
-          className="text-field-input tokens-value"
-          readOnly
-          value={created.token}
-          aria-label={t.tokensValueLabel(created.name)}
-          spellCheck={false}
-          autoComplete="off"
-          onFocus={(event) => event.target.select()}
-        />
-        <Button variant="secondary" onClick={copy}>
-          <Icon icon={Copy} />
-          {t.tokensCopy}
-        </Button>
-      </div>
+      <CopyField
+        value={created.token}
+        label={t.tokensValueLabel(created.name)}
+        copyLabel={t.tokensCopy}
+        copiedMessage={t.tokensCopied}
+        failedMessage={t.tokensCopyFailed}
+      />
       <div className="account-actions">
         <Button variant="secondary" onClick={onDone}>
           {t.tokensDone}
@@ -341,6 +311,25 @@ export default function AccessTokensPanel({ t, language }) {
     toast.success(t.tokensCreated);
   }
 
+  function addToken(token) {
+    setState((current) =>
+      current.kind === "ready"
+        ? { ...current, tokens: [token, ...current.tokens] }
+        : current,
+    );
+  }
+
+  function removeTokens(ids) {
+    setState((current) =>
+      current.kind === "ready"
+        ? {
+            ...current,
+            tokens: current.tokens.filter((item) => !ids.includes(item.id)),
+          }
+        : current,
+    );
+  }
+
   async function revoke(token) {
     setBusyId(token.id);
 
@@ -391,6 +380,12 @@ export default function AccessTokensPanel({ t, language }) {
 
   return (
     <>
+      <ConnectClaude
+        t={t}
+        tokens={state.kind === "ready" ? state.tokens : null}
+        onCreated={addToken}
+        onRevoked={removeTokens}
+      />
       <div className="settings-row">
         <p className="settings-row-description">{t.tokensDescription}</p>
       </div>

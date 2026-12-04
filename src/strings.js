@@ -233,6 +233,26 @@ export const strings = {
     tokensRevoked: "Token iptal edildi.",
     tokensLimitReached: (limit) =>
       `En fazla ${limit} aktif token olabilir. Yenisi için önce birini iptal et.`,
+    claudeTitle: "Claude'a bağla",
+    claudeDescription: (days) =>
+      `Claude Code ya da Claude Desktop'ın Anchorly görevlerini, projelerini ve rutinlerini okuyup görev ekleyebilmesi için "Claude" adlı bir token oluşturur ve hazır kurulum komutunu verir. Token ${days} gün geçerlidir.`,
+    claudeConnect: "Claude'a bağla",
+    claudeExisting: "Claude için zaten aktif bir token var.",
+    claudeRegenerate: "Yeniden oluştur (eskisi iptal edilir)",
+    claudeConnected: "Claude için token oluşturuldu.",
+    claudeResultTitle: "Claude kurulumu",
+    claudeSecretWarning:
+      "Aşağıdaki komut token'ı içerir ve bir daha gösterilmeyecek. Gizli tut, kimseyle paylaşma.",
+    claudeTabsLabel: "Claude uygulaması",
+    claudeTabCode: "Claude Code",
+    claudeTabDesktop: "Claude Desktop",
+    claudeCodeHint:
+      "Bu komutu terminale yapıştırıp çalıştır; Claude Code'a Anchorly MCP sunucusunu ekler. Node.js 22 gerekir.",
+    claudeDesktopHint:
+      "Claude Desktop'ta Ayarlar > Geliştirici > Yapılandırmayı düzenle ile açılan claude_desktop_config.json dosyasına ekle, sonra uygulamayı yeniden başlat.",
+    claudeCodeFieldLabel: "Claude Code komutu",
+    claudeDesktopFieldLabel: "Claude Desktop yapılandırması",
+    claudeCopied: "Panoya kopyalandı.",
     themeSelected: "Seçili",
     themeNames: {
       gray: "Gri",
@@ -1144,6 +1164,26 @@ export const strings = {
     tokensRevoked: "Token revoked.",
     tokensLimitReached: (limit) =>
       `You can have at most ${limit} active tokens. Revoke one to create another.`,
+    claudeTitle: "Connect to Claude",
+    claudeDescription: (days) =>
+      `Creates a token named "Claude" so Claude Code or Claude Desktop can read your Anchorly tasks, projects and routines and add tasks, and gives you the setup command. The token is valid for ${days} days.`,
+    claudeConnect: "Connect to Claude",
+    claudeExisting: "There is already an active token for Claude.",
+    claudeRegenerate: "Create again (revokes the old one)",
+    claudeConnected: "Token for Claude created.",
+    claudeResultTitle: "Claude setup",
+    claudeSecretWarning:
+      "The command below contains the token and will not be shown again. Keep it secret and do not share it.",
+    claudeTabsLabel: "Claude app",
+    claudeTabCode: "Claude Code",
+    claudeTabDesktop: "Claude Desktop",
+    claudeCodeHint:
+      "Paste this command into a terminal and run it; it adds the Anchorly MCP server to Claude Code. Needs Node.js 22.",
+    claudeDesktopHint:
+      "In Claude Desktop, open Settings > Developer > Edit Config, add this to claude_desktop_config.json, then restart the app.",
+    claudeCodeFieldLabel: "Claude Code command",
+    claudeDesktopFieldLabel: "Claude Desktop configuration",
+    claudeCopied: "Copied to the clipboard.",
     themeSelected: "Selected",
     themeNames: {
       gray: "Gray",

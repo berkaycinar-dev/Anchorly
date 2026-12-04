@@ -194,7 +194,11 @@ describe("AccessTokensPanel", () => {
       "Laptop",
     );
     await user.click(screen.getByRole("button", { name: t.tokensCreate }));
-    await user.click(await screen.findByRole("button", { name: t.tokensCopy }));
+    await user.click(
+      await screen.findByRole("button", {
+        name: `${t.tokensCopy}: ${t.tokensValueLabel("Laptop")}`,
+      }),
+    );
 
     expect(writeText).toHaveBeenCalledWith(SECRET);
     expect(await screen.findByText(t.tokensCopied)).toBeInTheDocument();
