@@ -7,7 +7,7 @@
 ![Vitest](https://img.shields.io/badge/Tested%20with-Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Storage](https://img.shields.io/badge/Veri-Taray%C4%B1c%C4%B1da%20saklan%C4%B1r-orange)
 
-Anchorly, React ile geliştirdiğim bir görev ve alışkanlık panosu. Günlük görevler, rutinler, takvim ve projeler tek yerde; hesap açmazsan verilerin tarayıcından dışarı çıkmaz. Hesapla kullanırsan veriler sunucuda saklanır ve cihazların arasında seninle gelir.
+Anchorly, React ile geliştirilmiş bir görev ve alışkanlık panosudur. Günlük görevler, rutinler, takvim ve projeler tek yerde toplanır; hesap açılmadan kullanıldığında veriler tarayıcıdan dışarı çıkmaz. Hesapla kullanıldığında veriler sunucuda saklanır ve cihazlar arasında eşitlenir.
 
 **Canlı demo:** https://anchorly-app.vercel.app/
 
@@ -30,17 +30,17 @@ Anchorly, React ile geliştirdiğim bir görev ve alışkanlık panosu. Günlük
 - **Sürükle-bırak:** aktif görevlerin sırasını fareyle, dokunmatik ekranda uzun basarak ya da klavyeyle değiştirme.
 - **Günlük Rutin:** aylık tabloda alışkanlık takibi, ay ay gezinme. Telefonda gün şeridi ve rutin kartları.
 - **Takvim:** ay ve hafta görünümü, herhangi bir güne hızlı görev ekleme. Telefonda gün seçici ve ajanda listesi.
-- **Arşiv:** tüm görevlerine göz at; duruma ve tarih aralığına göre filtrele.
+- **Arşiv:** tüm görevlerin listesi; duruma ve tarih aralığına göre filtreleme.
 - **Projeler:** görevleri bir proje altında toplama ve tek sayfadan yönetme.
 - **Duyarlı tasarım:** 375 px telefondan masaüstüne kadar her ekranda çalışır: telefonda alt sekme çubuğu, tablette ikonlu kenar çubuğu, masaüstünde tam kenar çubuğu.
-- **Yüklenebilir uygulama (PWA):** Anchorly'yi tarayıcıdan ya da Ayarlar > Hakkında bölümünden yükleyebilirsin. Yüklenen uygulama, önbelleğe alınmış uygulama kabuğu sayesinde çevrimdışı da açılır (API istekleri önbelleğe alınmaz). iOS'ta ayarlar sayfası Ana Ekrana Ekle adımlarını gösterir.
+- **Yüklenebilir uygulama (PWA):** Anchorly tarayıcıdan ya da Ayarlar > Hakkında bölümünden yüklenebilir. Yüklenen uygulama, önbelleğe alınmış uygulama kabuğu sayesinde çevrimdışı da açılır (API istekleri önbelleğe alınmaz). iOS'ta ayarlar sayfası Ana Ekrana Ekle adımlarını gösterir.
 - **Sayfa adresleri:** her sayfanın kendi adresi var; tarayıcının geri tuşu ve yer imleri çalışır.
 - **Kişiselleştirme:** 7 tema (gray, purple, blue, red, green, pink, black), Türkçe ve İngilizce, üç yazı tipi (Inter, Poppins, Manrope), haftanın Pazartesi ya da Pazar başlaması.
 - **Hesap güvenliği:** hesap sayfasından onay bağlantısıyla e-posta adresi değiştirme; yeni parola bilinen bir veri sızıntısında geçiyorsa açık bir uyarı.
 - **Güvenlik başlıkları:** site sıkı bir Content Security Policy ile sunulur (script, stil ve bağlantılar yalnızca sitenin kendisinden), başka sitelerin içine gömülemez, `nosniff` ve dar bir `Permissions-Policy` vardır. Yazı tipleri uygulamayla birlikte gelir; Google Fonts'a istek gitmez.
 - **Yasal sayfalar:** `/privacy` ve `/terms` adreslerinde Türkçe ve İngilizce Gizlilik ve KVKK Aydınlatma Metni ile Kullanım Koşulları; herkese açık. Kayıtta onay kutusu zorunludur; koşullar değişince girişli kullanıcıdan yeniden onay istenir.
 - **Klavye kısayolu:** yazı alanı dışındayken `n` tuşu Bugün sayfasına gidip yeni görev alanına odaklanır.
-- **Doğru yerel tarih:** "bugün" yerel saat diliminize göre belirlenir ve gece yarısı kendiliğinden yenilenir.
+- **Doğru yerel tarih:** "bugün" yerel saat dilimine göre belirlenir ve gece yarısı kendiliğinden yenilenir.
 - **Veri güvenliği:**
   - `localStorage` içindeki bozuk bir değer uygulamayı çökertmez. Değer `:corrupt` anahtarı altında saklanır ve uygulama varsayılanlara döner.
   - Tarayıcı depolaması dolduğunda ya da kullanılamadığında bir uyarı şeridi gösterilir.
@@ -76,11 +76,11 @@ npm run dev
 
 ### Backend ile çalıştırma (hesaplar, isteğe bağlı)
 
-Hesaplar varsayılan olarak kapalıdır; bayrak açılmadıkça uygulama hiçbir API isteği atmaz ve her şeyi tarayıcıda tutar. Girişi yerelde [anchorly-api](https://github.com/berkaycinar-dev/anchorly-api) ile denemek için:
+Hesaplar varsayılan olarak kapalıdır; bayrak açılmadıkça uygulama hiçbir API isteği atmaz ve her şeyi tarayıcıda tutar. Girişi yerelde [anchorly-api](https://github.com/berkaycinar-dev/anchorly-api) ile denemek için adımlar:
 
-1. anchorly-api'yi `.env` dosyasında `AUTH_COOKIE_PATH=/api/auth` ile `http://localhost:3000` üzerinde başlat.
-2. `.env.example` dosyasını `.env.local` adıyla kopyala ve `VITE_AUTH_ENABLED=true` yap.
-3. `npm run dev` çalıştır. Vite `/api/*` isteklerini backend'e iletir (`/api/auth/login` → `/auth/login`); tarayıcı tek bir köken gördüğü için `HttpOnly` refresh cookie'si CORS gerekmeden çalışır.
+1. anchorly-api, `.env` dosyasında `AUTH_COOKIE_PATH=/api/auth` ile `http://localhost:3000` üzerinde başlatılır.
+2. `.env.example` dosyası `.env.local` adıyla kopyalanır ve `VITE_AUTH_ENABLED=true` yapılır.
+3. `npm run dev` çalıştırılır. Vite `/api/*` isteklerini backend'e iletir (`/api/auth/login` → `/auth/login`); tarayıcı tek bir köken gördüğü için `HttpOnly` refresh cookie'si CORS gerekmeden çalışır.
 
 Access token yalnızca bellekte tutulur. Açılışta oturum yenileme yalnızca bu tarayıcıda daha önce giriş yapılmışsa denenir (`localStorage`'daki `authSessionHint`; içinde token değil yalnızca `"1"` vardır).
 
@@ -107,21 +107,31 @@ Testler saat dilimi `Europe/Istanbul` olarak sabitlenerek çalışır; böylece 
 
 ```text
 src/
-├── components/     AddTaskForm, BottomNav, CalendarAgenda, DateField,
-│                   Header, Logo, NavIcon, RoutineDayView, Sidebar,
-│                   StatCard, StorageToasts, TaskDetailModal, TaskList,
-│                   toast/ (ToastProvider)
-├── constants/      initialData.js (demo veri), settings.js (temalar, varsayılanlar)
+├── components/     AddTaskBar, BottomNav, CalendarAgenda, DateField,
+│   │               Header, Icon (+ navIcons), Logo, MobileBrandBar,
+│   │               RoutineDayView, Sidebar, StorageToasts,
+│   │               TaskDetailModal, TaskDetailPanel, TaskList, TimeField
+│   ├── dashboard/  panel kartları ve kart düzenleyici
+│   ├── account/, archive/, auth/, calendar/, data/, legal/,
+│   │   projects/, routine/, settings/, taskDetail/
+│   │               sayfa ve bölüm bileşenleri
+│   ├── toast/      ToastProvider
+│   └── ui/         Alert, Button, Card, TextField
+├── constants/      initialData.js (demo veri), settings.js (temalar, varsayılanlar),
+│                   dashboardCards.js, legal.js
 ├── auth/           AuthProvider, useAuth, sekmeler arası kanal
 ├── data/           DataProvider, useRepository, useRepositorySnapshot
 │   ├── api/        API istemcisi (token yenileme), auth API çağrıları
 │   ├── contracts/  her repository'nin geçmesi gereken sözleşme testleri
-│   └── local/      localStorage repository'leri, migration'lar, depolama durumu
+│   ├── local/      localStorage repository'leri, migration'lar, depolama durumu
+│   ├── localImport/ tarayıcıdaki verinin hesaba aktarılması
+│   └── outbox/     çevrimdışı yapılan değişikliklerin kuyruğu
 ├── hooks/          useProjects, useRoutines, useSettings, useTasks,
-│                   useToday
+│                   useToday, useDragSensors, useMediaQuery, useSidebar
 ├── lib/            id.js
-├── pages/          Dashboard, Today, DailyRoutine, Calendar,
-│                   Archive, Projects, Settings
+├── pages/          Dashboard, Today, DailyRoutine, Calendar, Archive,
+│                   Projects, Settings, Account, Legal, giriş ve kayıt sayfaları
+├── pwa/            yükleme istemi (useInstallPrompt), useThemeColor
 ├── styles/         tokens.css (yedi tema), base, layout,
 │                   components/, pages/
 ├── test/           test kurulumu ve örnek veriler
@@ -153,7 +163,7 @@ src/
 - [x] Mobil görünüm
 - [x] Cihazlar arası veri için backend, veritabanı ve kimlik doğrulama ([anchorly-api](https://github.com/berkaycinar-dev/anchorly-api)); çevrimdışı değişiklikler sonra eşitlenir
 - [x] Yayına alma: frontend Vercel'de, API Render'da, PostgreSQL Neon'da
-- [x] Güvenlik sıkılaştırması: Content Security Policy ve diğer başlıklar, kendi sunucumuzdaki yazı tipleri, e-posta değiştirme, sızmış parola uyarısı, CI'da bağımlılık taraması ve Dependabot
+- [x] Güvenlik sıkılaştırması: Content Security Policy ve diğer başlıklar, uygulamayla birlikte sunulan (self-host) yazı tipleri, e-posta değiştirme, sızmış parola uyarısı, CI'da bağımlılık taraması ve Dependabot
 - [x] Yasal sayfalar: gizlilik metni, kullanım koşulları ve kayıtlı onay
 - [ ] Her adrese e-posta gönderimi (doğrulanmış alan adı gerekir)
 - [ ] Klavye ve ekran okuyucu erişilebilirliği incelemesi
