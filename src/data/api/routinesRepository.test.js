@@ -92,6 +92,44 @@ describe("api routines repository", () => {
     expect(client.getStoredRoutines()).toEqual([SECOND]);
   });
 
+  it("sends only the title when it renames a routine", async () => {
+    const { client, repository } = createSubject();
+    await repository.start();
+
+    await repository.update(FIRST.id, { title: "Drink water" });
+
+    expect(client.calls.at(-1)).toEqual({
+      method: "PATCH",
+      path: `/routines/${FIRST.id}`,
+      body: { title: "Drink water" },
+    });
+    expect(client.getStoredRoutines()[0].title).toBe("Drink water");
+  });
+
+  it("sends the known ids when it reorders the routines", async () => {
+    const { client, repository } = createSubject();
+    await repository.start();
+
+    await repository.reorder([SECOND.id, NEW_ROUTINE.id, FIRST.id]);
+
+    expect(client.calls.at(-1)).toEqual({
+      method: "POST",
+      path: "/routines/reorder",
+      body: { orderedIds: [SECOND.id, FIRST.id] },
+    });
+    expect(client.getStoredRoutines()).toEqual([SECOND, FIRST]);
+  });
+
+  it("sends nothing when it renames a routine that does not exist", async () => {
+    const { client, repository } = createSubject();
+    await repository.start();
+
+    expect(
+      await repository.update(NEW_ROUTINE.id, { title: "Walk" }),
+    ).toBeNull();
+    expect(describeCalls(client)).toHaveLength(2);
+  });
+
   it("sends nothing for a routine that does not exist", async () => {
     const { client, repository } = createSubject();
     await repository.start();

@@ -8,6 +8,14 @@ export function isOneTimeTask(task) {
   return !task.repeatGroupId;
 }
 
+export function getSeriesRepeatLabel(series, t) {
+  if (series.stopped) {
+    return t.seriesStopped;
+  }
+
+  return series.repeat === "daily" ? t.repeatDaily : t.repeatWeekly;
+}
+
 export function getOccurrenceStatus(task, today) {
   if (task.completed) {
     return "done";
@@ -40,6 +48,7 @@ function buildSeries(id, occurrences, today) {
     title: first.title,
     category: first.category,
     repeat: last.repeat,
+    stopped: sorted.every((task) => task.repeat === "none"),
     startDate: first.date,
     endDate: last.date,
     total: sorted.length,
@@ -102,7 +111,7 @@ export function getSeriesSummary(seriesList) {
   );
 
   return {
-    activeCount: seriesList.length,
+    activeCount: seriesList.filter((series) => !series.stopped).length,
     pendingTodayCount: seriesList.filter((series) => series.hasPendingToday)
       .length,
     doneCount,

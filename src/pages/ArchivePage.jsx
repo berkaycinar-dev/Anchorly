@@ -17,6 +17,7 @@ export default function ArchivePage({
   deleteTask,
   setSelectedTaskId,
   reorderTasks,
+  stopSeries,
   t,
 }) {
   const [tab, setTab] = useState("oneTime");
@@ -36,6 +37,7 @@ export default function ArchivePage({
         today={today}
         toggleTask={toggleTask}
         onSelectTask={setSelectedTaskId}
+        onStopSeries={stopSeries}
         t={t}
       />
     );

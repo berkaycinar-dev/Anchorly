@@ -26,9 +26,9 @@ Anchorly, React ile geliştirilmiş bir görev ve alışkanlık panosudur. Günl
 - **7 sayfa:** Panel, Bugün, Günlük Rutin, Takvim, Arşiv, Projeler ve Ayarlar.
 - **Panel:** karşılama mesajı, görev sayaçları (bugün, tamamlanan, devam eden, geciken), tamamlanma halkası ve haftalık verimlilik grafiği.
 - **Görevler:** her görev için kategori ve tarih, arama, Tümü / Aktif / Tamamlanan filtreleri; açıklama, adımlar ve dosya eki (her biri en fazla 1 MB) içeren görev detay penceresi.
-- **Tekrarlayan görevler:** günlük veya haftalık. Gelecek tekrarlar 120 gün ilerisine kadar üretilir.
+- **Tekrarlayan görevler:** günlük veya haftalık. Gelecek tekrarlar 120 gün ilerisine kadar üretilir. Seri, arşivdeki sayfasından durdurulabilir: bugünden sonraki tamamlanmamış tekrarlar kaldırılır, geçmiş ve tamamlanmış olanlar kalır, yeni tekrar eklenmez.
 - **Sürükle-bırak:** aktif görevlerin sırasını fareyle, dokunmatik ekranda uzun basarak ya da klavyeyle değiştirme.
-- **Günlük Rutin:** aylık tabloda alışkanlık takibi, ay ay gezinme. Telefonda gün şeridi ve rutin kartları.
+- **Günlük Rutin:** aylık tabloda alışkanlık takibi, ay ay gezinme. Telefonda gün şeridi ve rutin kartları. Her rutinin seçenekler menüsünden adı değiştirilir, yukarı ya da aşağı taşınır.
 - **Takvim:** ay ve hafta görünümü, herhangi bir güne hızlı görev ekleme. Telefonda gün seçici ve ajanda listesi.
 - **Arşiv:** tüm görevlerin listesi; duruma ve tarih aralığına göre filtreleme.
 - **Projeler:** görevleri bir proje altında toplama ve tek sayfadan yönetme.

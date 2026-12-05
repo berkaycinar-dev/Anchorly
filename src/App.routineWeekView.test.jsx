@@ -296,6 +296,78 @@ describe("App routine week view cards", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("renames a routine from its options menu", async () => {
+    const user = userEvent.setup();
+    renderApp("/routine");
+
+    await user.click(
+      screen.getByRole("button", { name: 'Options for "Read"' }),
+    );
+    await user.click(screen.getByRole("menuitem", { name: "Rename" }));
+
+    const input = screen.getByRole("textbox", { name: 'New name for "Read"' });
+
+    expect(input).toHaveFocus();
+
+    await user.clear(input);
+    await user.type(input, "Read 20 pages{Enter}");
+
+    expect(getRoutineCheckbox("Read 20 pages")).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem("routines"))[1]).toEqual({
+      id: READ_ID,
+      title: "Read 20 pages",
+    });
+  });
+
+  it("keeps the name when renaming is cancelled with Escape", async () => {
+    const user = userEvent.setup();
+    renderApp("/routine");
+
+    await user.click(
+      screen.getByRole("button", { name: 'Options for "Read"' }),
+    );
+    await user.click(screen.getByRole("menuitem", { name: "Rename" }));
+    await user.type(
+      screen.getByRole("textbox", { name: 'New name for "Read"' }),
+      " more{Escape}",
+    );
+
+    expect(getRoutineCheckbox("Read")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("textbox", { name: 'New name for "Read"' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("moves a routine up and down from its options menu", async () => {
+    const user = userEvent.setup();
+    renderApp("/routine");
+
+    await user.click(
+      screen.getByRole("button", { name: 'Options for "Water"' }),
+    );
+
+    expect(screen.getByRole("menuitem", { name: "Move up" })).toBeDisabled();
+
+    await user.click(screen.getByRole("menuitem", { name: "Move down" }));
+
+    const titles = () =>
+      [...document.querySelectorAll(".routine-card-title")].map(
+        (title) => title.textContent,
+      );
+
+    expect(titles()).toEqual(["Read", "Water"]);
+    expect(
+      JSON.parse(localStorage.getItem("routines")).map((r) => r.id),
+    ).toEqual([READ_ID, WATER_ID]);
+
+    await user.click(
+      screen.getByRole("button", { name: 'Options for "Water"' }),
+    );
+    await user.click(screen.getByRole("menuitem", { name: "Move up" }));
+
+    expect(titles()).toEqual(["Water", "Read"]);
+  });
+
   it("closes the options menu with Escape and returns focus", async () => {
     const user = userEvent.setup();
     renderApp("/routine");
@@ -306,9 +378,7 @@ describe("App routine week view cards", () => {
 
     await user.click(optionsButton);
 
-    expect(
-      screen.getByRole("menuitem", { name: "Delete routine" }),
-    ).toHaveFocus();
+    expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus();
 
     await user.keyboard("{Escape}");
 

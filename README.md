@@ -26,9 +26,9 @@ Anchorly is a task and habit dashboard built with React. Daily tasks, routines, 
 - **7 pages:** Dashboard, Today, Daily Routine, Calendar, Archive, Projects and Settings.
 - **Dashboard:** greeting, task counters (today, completed, in progress, overdue), a completion donut and a weekly productivity chart.
 - **Tasks:** category and date for each task, search, All / Active / Completed filters, and a detail dialog with description, steps and file attachments (up to 1 MB each).
-- **Repeating tasks:** daily or weekly. Upcoming occurrences are generated 120 days ahead.
+- **Repeating tasks:** daily or weekly. Upcoming occurrences are generated 120 days ahead. A series can be stopped from its archive page: the unfinished repeats after today are removed, past and completed ones stay, and no new repeats are added.
 - **Drag and drop:** reorder active tasks with the mouse, by long-pressing on touch screens, or with the keyboard.
-- **Daily Routine:** habit tracking in a monthly table with month navigation. On phones, a day strip with routine cards.
+- **Daily Routine:** habit tracking in a monthly table with month navigation. On phones, a day strip with routine cards. Each routine's options menu renames it and moves it up or down.
 - **Calendar:** month and week views, with quick add on any day. On phones, a day picker with an agenda list.
 - **Archive:** a list of all tasks, filtered by status and date range.
 - **Projects:** group tasks under a project and manage them from one page.

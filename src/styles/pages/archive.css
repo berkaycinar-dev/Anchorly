@@ -455,6 +455,11 @@
   font-size: var(--text-sm);
 }
 
+.archive-stop-button {
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
 @media (min-width: 768px) {
   .archive-detail-side {
     grid-template-columns: repeat(3, minmax(0, 1fr));

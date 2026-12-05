@@ -4,6 +4,7 @@ import {
   applyTaskOrder,
   generateRepeatOccurrences,
   getReorderedActiveTaskIds,
+  getSeriesStopChanges,
   isTaskVisibleToday,
 } from "./taskHelpers";
 
@@ -217,6 +218,84 @@ describe("addFutureOccurrences", () => {
 function createOrderedTask(id, order, completed = false) {
   return { id, title: `Task ${id}`, order, completed };
 }
+
+describe("getSeriesStopChanges", () => {
+  const series = [
+    createRepeatingTask({ id: "past-done", date: "2026-10-09" }),
+    createRepeatingTask({
+      id: "past-missed",
+      date: "2026-10-10",
+      completed: false,
+      completedAt: null,
+    }),
+    createRepeatingTask({
+      id: "end-day",
+      date: "2026-10-11",
+      completed: false,
+      completedAt: null,
+    }),
+    createRepeatingTask({ id: "later-done", date: "2026-10-12" }),
+    createRepeatingTask({
+      id: "later-open",
+      date: "2026-10-13",
+      completed: false,
+      completedAt: null,
+    }),
+    createRepeatingTask({
+      id: "other-series",
+      date: "2026-10-13",
+      completed: false,
+      completedAt: null,
+      repeatGroupId: "group-2",
+    }),
+  ];
+
+  it("removes only the unfinished copies after the end date", () => {
+    const { removeIds } = getSeriesStopChanges(series, "group-1", "2026-10-11");
+
+    expect(removeIds).toEqual(["later-open"]);
+  });
+
+  it("stops every copy that stays from repeating", () => {
+    const { updates } = getSeriesStopChanges(series, "group-1", "2026-10-11");
+
+    expect(updates).toEqual(
+      ["past-done", "past-missed", "end-day", "later-done"].map((id) => ({
+        id,
+        patch: { repeat: "none" },
+      })),
+    );
+  });
+
+  it("leaves nothing for the app to top up afterwards", () => {
+    const { removeIds, updates } = getSeriesStopChanges(
+      series,
+      "group-1",
+      "2026-10-11",
+    );
+    const patched = new Map(updates.map(({ id, patch }) => [id, patch]));
+    const stopped = series
+      .filter((task) => !removeIds.includes(task.id))
+      .map((task) => ({ ...task, ...patched.get(task.id) }));
+
+    const result = addFutureOccurrences(stopped, "2026-10-10");
+
+    expect(
+      result.filter((task) => task.repeatGroupId === "group-1"),
+    ).toHaveLength(4);
+  });
+
+  it("changes nothing for an unknown or empty group id", () => {
+    expect(getSeriesStopChanges(series, "group-9", "2026-10-11")).toEqual({
+      removeIds: [],
+      updates: [],
+    });
+    expect(getSeriesStopChanges(series, null, "2026-10-11")).toEqual({
+      removeIds: [],
+      updates: [],
+    });
+  });
+});
 
 describe("getReorderedActiveTaskIds", () => {
   const tasks = [

@@ -675,6 +675,27 @@ describe("useTasks updateTaskRepeat", () => {
     );
   });
 
+  it("does not top the old series up again after a reload", () => {
+    const earlierCopy = {
+      ...dailyTask,
+      id: IDS[1],
+      date: "2026-10-09",
+      completed: true,
+      completedAt: "2026-10-09",
+    };
+    const { result, unmount } = renderTasksWith([earlierCopy, dailyTask]);
+
+    act(() => {
+      result.current.updateTaskRepeat(IDS[0], "none");
+    });
+    unmount();
+
+    const reloaded = renderTasksWith(JSON.parse(localStorage.getItem("tasks")));
+
+    expect(reloaded.result.current.tasks).toHaveLength(2);
+    expect(findTask(reloaded.result.current.tasks, IDS[1]).repeat).toBe("none");
+  });
+
   it("does not change the tasks for an unknown id", () => {
     const { result } = renderTasks();
     const before = result.current.tasks;
@@ -684,6 +705,79 @@ describe("useTasks updateTaskRepeat", () => {
     });
 
     expect(result.current.tasks).toEqual(before);
+  });
+});
+
+describe("useTasks stopSeries", () => {
+  const dailyTask = {
+    ...createTask(IDS[0], 0),
+    repeat: "daily",
+    repeatGroupId: "group-1",
+  };
+
+  function seriesTasks(tasks) {
+    return tasks.filter((task) => task.repeatGroupId === "group-1");
+  }
+
+  it("removes the unfinished copies after the end date", () => {
+    const { result } = renderTasksWith([dailyTask]);
+
+    expect(seriesTasks(result.current.tasks)).toHaveLength(121);
+
+    act(() => {
+      result.current.stopSeries("group-1", "2026-10-12");
+    });
+
+    expect(
+      seriesTasks(result.current.tasks)
+        .map((task) => task.date)
+        .sort(),
+    ).toEqual(["2026-10-10", "2026-10-11", "2026-10-12"]);
+  });
+
+  it("keeps the completed copies after the end date", () => {
+    const doneLater = {
+      ...dailyTask,
+      id: IDS[1],
+      date: "2026-10-20",
+      completed: true,
+      completedAt: "2026-10-20",
+    };
+    const { result } = renderTasksWith([dailyTask, doneLater]);
+
+    act(() => {
+      result.current.stopSeries("group-1", "2026-10-10");
+    });
+
+    expect(seriesTasks(result.current.tasks).map((task) => task.id)).toEqual(
+      expect.arrayContaining([IDS[0], IDS[1]]),
+    );
+    expect(seriesTasks(result.current.tasks)).toHaveLength(2);
+  });
+
+  it("keeps the copies in the series but stops them repeating", () => {
+    const { result } = renderTasksWith([dailyTask]);
+
+    act(() => {
+      result.current.stopSeries("group-1", "2026-10-11");
+    });
+
+    expect(
+      seriesTasks(result.current.tasks).every((task) => task.repeat === "none"),
+    ).toBe(true);
+  });
+
+  it("does not create the copies again after a reload", () => {
+    const { result, unmount } = renderTasksWith([dailyTask]);
+
+    act(() => {
+      result.current.stopSeries("group-1", "2026-10-11");
+    });
+    unmount();
+
+    const reloaded = renderTasksWith(JSON.parse(localStorage.getItem("tasks")));
+
+    expect(seriesTasks(reloaded.result.current.tasks)).toHaveLength(2);
   });
 });
 

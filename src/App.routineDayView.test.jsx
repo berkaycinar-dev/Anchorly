@@ -141,6 +141,43 @@ describe("App routine day view", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("renames and moves a routine from the day view", async () => {
+    const user = userEvent.setup();
+    renderApp("/routine");
+
+    await user.click(
+      within(getDayView()).getByRole("button", { name: 'Options for "Read"' }),
+    );
+    await user.click(screen.getByRole("menuitem", { name: "Rename" }));
+
+    const input = within(getDayView()).getByRole("textbox", {
+      name: 'New name for "Read"',
+    });
+
+    await user.clear(input);
+    await user.type(input, "Stretch{Enter}");
+
+    expect(getRoutineCheckbox("Stretch")).toBeInTheDocument();
+
+    await user.click(
+      within(getDayView()).getByRole("button", {
+        name: 'Options for "Stretch"',
+      }),
+    );
+
+    expect(screen.queryByRole("menuitem", { name: "Delete routine" })).toBe(
+      null,
+    );
+
+    await user.click(screen.getByRole("menuitem", { name: "Move up" }));
+
+    expect(
+      [...getDayView().querySelectorAll(".routine-day-title")].map(
+        (title) => title.textContent,
+      ),
+    ).toEqual(["Stretch", "Water"]);
+  });
+
   it("shows an empty state when there are no routines", () => {
     localStorage.setItem("routines", JSON.stringify([]));
     renderApp("/routine");

@@ -228,6 +228,68 @@ describe("App archive series detail", () => {
     ).toBeInTheDocument();
   });
 
+  it("stops the series after today and keeps the past repeats", async () => {
+    const user = userEvent.setup();
+
+    seed(createSeriesTasks());
+    renderApp(`/archive/series/${GROUP_ID}`);
+
+    await user.click(screen.getByRole("button", { name: "Stop series" }));
+
+    expect(screen.getByRole("alertdialog")).toHaveTextContent(
+      "past and completed repeats stay",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Stop" }));
+
+    expect(screen.getByText("1–5 of 5 dates")).toBeInTheDocument();
+    expect(
+      screen.getByText("The series is stopped; no new repeats are added"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Stop series" }),
+    ).not.toBeInTheDocument();
+
+    const stored = JSON.parse(localStorage.getItem("tasks"));
+
+    expect(stored).toHaveLength(5);
+    expect(stored.every((task) => task.repeat === "none")).toBe(true);
+    expect(stored.every((task) => task.repeatGroupId === GROUP_ID)).toBe(true);
+    expect(stored.filter((task) => task.completed)).toHaveLength(2);
+  });
+
+  it("keeps the series when stopping is cancelled", async () => {
+    const user = userEvent.setup();
+
+    seed(createSeriesTasks());
+    renderApp(`/archive/series/${GROUP_ID}`);
+
+    await user.click(screen.getByRole("button", { name: "Stop series" }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+    expect(
+      screen.getByText(`1–8 of ${SERIES_LENGTH} dates`),
+    ).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem("tasks"))).toHaveLength(
+      SERIES_LENGTH,
+    );
+  });
+
+  it("marks a stopped series in the list and leaves it out of the active count", async () => {
+    seed(
+      createSeriesTasks()
+        .slice(0, 5)
+        .map((task) => ({ ...task, repeat: "none" })),
+    );
+    renderApp("/archive");
+
+    await userEvent
+      .setup()
+      .click(screen.getByRole("tab", { name: "Recurring series" }));
+
+    expect(screen.getByText(/Stopped ·/)).toBeInTheDocument();
+  });
+
   it("opens the task detail from a date", async () => {
     const user = userEvent.setup();
 

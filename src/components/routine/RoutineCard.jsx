@@ -1,7 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { EllipsisVertical, Flame } from "lucide-react";
+import RoutineTitleEditor from "./RoutineTitleEditor";
 
-function RoutineMenu({ title, onDelete, t }) {
+// Options of one routine. Items whose handler is missing are left out;
+// onMoveUp/onMoveDown are null at the ends of the list.
+export function RoutineMenu({
+  title,
+  onRename,
+  onMoveUp,
+  onMoveDown,
+  onDelete,
+  t,
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef(null);
   const buttonRef = useRef(null);
@@ -37,6 +47,11 @@ function RoutineMenu({ title, onDelete, t }) {
     };
   }, [isOpen]);
 
+  function choose(action) {
+    setIsOpen(false);
+    action();
+  }
+
   return (
     <div className="routine-menu" ref={wrapperRef}>
       <button
@@ -57,14 +72,39 @@ function RoutineMenu({ title, onDelete, t }) {
             ref={firstItemRef}
             type="button"
             role="menuitem"
-            className="routine-menu-item routine-menu-item-danger"
-            onClick={() => {
-              setIsOpen(false);
-              onDelete();
-            }}
+            className="routine-menu-item"
+            onClick={() => choose(onRename)}
           >
-            {t.deleteRoutineMenuItem}
+            {t.renameRoutineMenuItem}
           </button>
+          <button
+            type="button"
+            role="menuitem"
+            className="routine-menu-item"
+            disabled={!onMoveUp}
+            onClick={() => choose(onMoveUp)}
+          >
+            {t.moveRoutineUpMenuItem}
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            className="routine-menu-item"
+            disabled={!onMoveDown}
+            onClick={() => choose(onMoveDown)}
+          >
+            {t.moveRoutineDownMenuItem}
+          </button>
+          {onDelete && (
+            <button
+              type="button"
+              role="menuitem"
+              className="routine-menu-item routine-menu-item-danger"
+              onClick={() => choose(onDelete)}
+            >
+              {t.deleteRoutineMenuItem}
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -75,6 +115,9 @@ export default function RoutineCard({
   routine,
   checked,
   onToggle,
+  onRename,
+  onMoveUp,
+  onMoveDown,
   onDelete,
   streak,
   history,
@@ -82,28 +125,43 @@ export default function RoutineCard({
   t,
 }) {
   const historyCompleted = history.filter((day) => day.checked).length;
+  const [isEditing, setIsEditing] = useState(false);
 
   return (
     <article className="routine-card">
       <div className="routine-card-top">
-        <label className="routine-card-main">
-          <input
-            type="checkbox"
-            className="routine-card-check"
-            aria-label={routine.title}
-            checked={checked}
-            onChange={onToggle}
-          />
-          <span className="routine-card-text">
-            <span className="routine-card-title">{routine.title}</span>
-            <span className="routine-card-meta">
-              {t.routineMonthProgress(
-                monthProgress.completed,
-                monthProgress.total,
-              )}
+        {isEditing ? (
+          <div className="routine-card-main">
+            <RoutineTitleEditor
+              title={routine.title}
+              onSave={(title) => {
+                setIsEditing(false);
+                onRename(title);
+              }}
+              onCancel={() => setIsEditing(false)}
+              t={t}
+            />
+          </div>
+        ) : (
+          <label className="routine-card-main">
+            <input
+              type="checkbox"
+              className="routine-card-check"
+              aria-label={routine.title}
+              checked={checked}
+              onChange={onToggle}
+            />
+            <span className="routine-card-text">
+              <span className="routine-card-title">{routine.title}</span>
+              <span className="routine-card-meta">
+                {t.routineMonthProgress(
+                  monthProgress.completed,
+                  monthProgress.total,
+                )}
+              </span>
             </span>
-          </span>
-        </label>
+          </label>
+        )}
 
         <span
           className={
@@ -116,7 +174,14 @@ export default function RoutineCard({
           {streak > 0 ? t.streakDays(streak) : t.noStreak}
         </span>
 
-        <RoutineMenu title={routine.title} onDelete={onDelete} t={t} />
+        <RoutineMenu
+          title={routine.title}
+          onRename={() => setIsEditing(true)}
+          onMoveUp={onMoveUp}
+          onMoveDown={onMoveDown}
+          onDelete={onDelete}
+          t={t}
+        />
       </div>
 
       <div className="routine-card-history">

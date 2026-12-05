@@ -2,7 +2,10 @@ import { Link } from "react-router";
 import { ChevronRight, Repeat } from "lucide-react";
 import Icon from "../Icon";
 import { getCategoryLabel } from "../../utils/categoryHelpers";
-import { getSeriesSummary } from "../../utils/archiveSeries";
+import {
+  getSeriesRepeatLabel,
+  getSeriesSummary,
+} from "../../utils/archiveSeries";
 import { getArchiveSeriesPath } from "../../routes";
 import { formatShortDate } from "../../utils/dateHelpers";
 
@@ -61,7 +64,7 @@ function SeriesList({ seriesList, t }) {
                 <span className="archive-series-title">{series.title}</span>
                 <span className="archive-series-meta">
                   {`${getCategoryLabel(series.category, t)} · ${t.seriesRowMeta(
-                    series.repeat === "daily" ? t.repeatDaily : t.repeatWeekly,
+                    getSeriesRepeatLabel(series, t),
                     series.doneCount,
                     series.elapsedCount,
                   )}`}

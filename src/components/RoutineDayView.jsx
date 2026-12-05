@@ -1,4 +1,6 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { RoutineMenu } from "./routine/RoutineCard";
+import RoutineTitleEditor from "./routine/RoutineTitleEditor";
 
 function RoutineDayView({
   routines,
@@ -12,11 +14,14 @@ function RoutineDayView({
   routineChecks,
   getRoutineKey,
   toggleRoutineCheck,
+  renameRoutine,
+  moveRoutine,
   deleteRoutine,
   t,
   language,
 }) {
   const stripRef = useRef(null);
+  const [editingId, setEditingId] = useState(null);
   const locale = language === "tr" ? "tr-TR" : "en-US";
   const monthKey = `${routineYear}-${routineMonthIndex}`;
 
@@ -116,7 +121,7 @@ function RoutineDayView({
               : "routine-day-list"
           }
         >
-          {routines.map((routine) => {
+          {routines.map((routine, index) => {
             const checked = isChecked(routine.id, selectedDay);
 
             return (
@@ -128,15 +133,31 @@ function RoutineDayView({
                     : "routine-day-item"
                 }
               >
-                <label className="routine-day-check">
-                  <input
-                    type="checkbox"
-                    className="themed-checkbox"
-                    checked={checked}
-                    onChange={() => toggleRoutineCheck(routine.id, selectedDay)}
-                  />
-                  <span className="routine-day-title">{routine.title}</span>
-                </label>
+                {editingId === routine.id ? (
+                  <div className="routine-day-check">
+                    <RoutineTitleEditor
+                      title={routine.title}
+                      onSave={(title) => {
+                        setEditingId(null);
+                        renameRoutine(routine.id, title);
+                      }}
+                      onCancel={() => setEditingId(null)}
+                      t={t}
+                    />
+                  </div>
+                ) : (
+                  <label className="routine-day-check">
+                    <input
+                      type="checkbox"
+                      className="themed-checkbox"
+                      checked={checked}
+                      onChange={() =>
+                        toggleRoutineCheck(routine.id, selectedDay)
+                      }
+                    />
+                    <span className="routine-day-title">{routine.title}</span>
+                  </label>
+                )}
 
                 <span className="routine-day-progress">
                   {t.routineMonthProgress(
@@ -144,6 +165,20 @@ function RoutineDayView({
                     routineDays.length,
                   )}
                 </span>
+
+                <RoutineMenu
+                  title={routine.title}
+                  onRename={() => setEditingId(routine.id)}
+                  onMoveUp={
+                    index > 0 ? () => moveRoutine(routine.id, -1) : null
+                  }
+                  onMoveDown={
+                    index < routines.length - 1
+                      ? () => moveRoutine(routine.id, 1)
+                      : null
+                  }
+                  t={t}
+                />
 
                 <button
                   type="button"
