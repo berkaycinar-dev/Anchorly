@@ -11,13 +11,13 @@ Anchorly, React ile geliştirilmiş bir görev ve alışkanlık panosudur. Günl
 
 **Canlı demo:** https://anchorly-app.vercel.app/
 
-| Panel (açık tema)                                          | Panel (koyu tema)                                         |
-| ---------------------------------------------------------- | --------------------------------------------------------- |
-| ![Açık temada panel](docs/screenshots/dashboard-light.png) | ![Koyu temada panel](docs/screenshots/dashboard-dark.png) |
-| **Bugün**                                                  | **Günlük Rutin**                                          |
-| ![Bugün sayfası](docs/screenshots/today.png)               | ![Günlük rutin tablosu](docs/screenshots/routine.png)     |
-
-![Takvim sayfası](docs/screenshots/calendar.png)
+| Panel (açık tema)                                          | Panel (koyu tema)                                               |
+| ---------------------------------------------------------- | --------------------------------------------------------------- |
+| ![Açık temada panel](docs/screenshots/dashboard-light.png) | ![Koyu temada panel](docs/screenshots/dashboard-dark.png)       |
+| **Bugün**                                                  | **Günlük Rutin**                                                |
+| ![Bugün sayfası](docs/screenshots/today.png)               | ![Günlük rutin haftalık görünümü](docs/screenshots/routine.png) |
+| **Takvim**                                                 | **Projeler**                                                    |
+| ![Takvim sayfası](docs/screenshots/calendar.png)           | ![Proje panosu](docs/screenshots/projects.png)                  |
 
 ---
 
