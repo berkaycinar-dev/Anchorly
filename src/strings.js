@@ -257,7 +257,7 @@ export const strings = {
     claudeCopied: "Panoya kopyalandı.",
     claudeRemoteTitle: "Claude web, masaüstü ve mobil",
     claudeRemoteHint:
-      "Claude'da Ayarlar > Bağlayıcılar > Özel bağlayıcı ekle'yi seç ve bu adresi yapıştır. Token gerekmez; Claude seni Anchorly'nin onay sayfasına gönderir.",
+      "Claude web ya da masaüstünde Özelleştir > Bağlayıcılar'ı aç, + Ekle > Özel bağlayıcı ekle'yi seç, bu adresi yapıştır ve Bağlan'a bas. Ekledikten sonra mobilde de çalışır. Token gerekmez; Claude seni Anchorly'nin onay sayfasına gönderir.",
     claudeRemoteFieldLabel: "Bağlayıcı adresi",
     connectionsTitle: "Bağlı uygulamalar",
     connectionsDescription:
@@ -1223,7 +1223,7 @@ export const strings = {
     claudeCopied: "Copied to the clipboard.",
     claudeRemoteTitle: "Claude on the web, desktop and mobile",
     claudeRemoteHint:
-      "In Claude, open Settings > Connectors > Add custom connector and paste this address. No token needed; Claude sends you to Anchorly's approval page.",
+      "In Claude on the web or desktop, open Customize > Connectors, choose + Add > Add custom connector, paste this address, then Connect. Once added, it works on mobile too. No token needed; Claude sends you to Anchorly's approval page.",
     claudeRemoteFieldLabel: "Connector address",
     connectionsTitle: "Connected apps",
     connectionsDescription:
