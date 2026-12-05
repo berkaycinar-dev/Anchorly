@@ -298,6 +298,39 @@ describe("createAuthApi", () => {
     expect(client.request).toHaveBeenCalledWith("DELETE", "/me/tokens/a%2Fb");
   });
 
+  it("reads and decides OAuth requests and manages connected apps", async () => {
+    const client = createFakeClient();
+    const api = createAuthApi(client);
+
+    await api.getOAuthRequest("a.b+c");
+    await api.decideOAuthRequest({ request: "a.b", approve: true });
+    client.request.mockResolvedValueOnce({
+      resource: "https://api.example/mcp",
+    });
+    expect(await api.getMcpResourceUrl()).toBe("https://api.example/mcp");
+    await api.listConnections();
+    await api.revokeConnection("x/y");
+
+    expect(client.request).toHaveBeenCalledWith(
+      "GET",
+      "/oauth/consent?request=a.b%2Bc",
+      { auth: false },
+    );
+    expect(client.request).toHaveBeenCalledWith("POST", "/oauth/consent", {
+      body: { request: "a.b", approve: true },
+    });
+    expect(client.request).toHaveBeenCalledWith(
+      "GET",
+      "/.well-known/oauth-protected-resource",
+      { auth: false },
+    );
+    expect(client.request).toHaveBeenCalledWith("GET", "/me/connections");
+    expect(client.request).toHaveBeenCalledWith(
+      "DELETE",
+      "/me/connections/x%2Fy",
+    );
+  });
+
   it("revokes the other sessions", async () => {
     const client = createFakeClient();
 
