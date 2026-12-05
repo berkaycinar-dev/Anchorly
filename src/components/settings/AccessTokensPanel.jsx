@@ -13,6 +13,7 @@ import Alert from "../ui/Alert";
 import Button from "../ui/Button";
 import TextField from "../ui/TextField";
 import ConnectClaude from "./ConnectClaude";
+import ConnectedApps from "./ConnectedApps";
 import CopyField from "./CopyField";
 import describeCreateError from "./describeCreateError";
 
@@ -386,6 +387,7 @@ export default function AccessTokensPanel({ t, language }) {
         onCreated={addToken}
         onRevoked={removeTokens}
       />
+      <ConnectedApps t={t} language={language} />
       <div className="settings-row">
         <p className="settings-row-description">{t.tokensDescription}</p>
       </div>

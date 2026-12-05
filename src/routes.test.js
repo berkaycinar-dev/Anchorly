@@ -11,6 +11,8 @@ import {
   getRouteForPathname,
   getProjectPath,
   getArchiveSeriesPath,
+  getOAuthConsentRouteForPathname,
+  oauthConsentRoute,
 } from "./routes";
 import { strings } from "./strings";
 
@@ -44,6 +46,15 @@ describe("routes", () => {
       expect(typeof strings.tr[route.titleKey]).toBe("string");
       expect(typeof strings.en[route.titleKey]).toBe("string");
     });
+  });
+
+  it("finds the OAuth consent page and its title in both languages", () => {
+    expect(getOAuthConsentRouteForPathname("/oauth/consent")).toBe(
+      oauthConsentRoute,
+    );
+    expect(getOAuthConsentRouteForPathname("/settings")).toBeNull();
+    expect(typeof strings.tr[oauthConsentRoute.titleKey]).toBe("string");
+    expect(typeof strings.en[oauthConsentRoute.titleKey]).toBe("string");
   });
 
   it("describes the project detail path", () => {

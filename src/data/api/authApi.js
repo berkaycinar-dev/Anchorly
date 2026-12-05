@@ -146,6 +146,44 @@ export default function createAuthApi(client) {
       );
     },
 
+    // OAuth consent for remote MCP clients such as Claude's connectors.
+    getOAuthRequest(request) {
+      return client.request(
+        "GET",
+        `/oauth/consent?request=${encodeURIComponent(request)}`,
+        { auth: false },
+      );
+    },
+
+    decideOAuthRequest({ request, approve }) {
+      return client.request("POST", "/oauth/consent", {
+        body: { request, approve },
+      });
+    },
+
+    // The API's remote MCP address (<api>/mcp), from its OAuth protected
+    // resource metadata. Fails when the API has OAuth turned off.
+    async getMcpResourceUrl() {
+      const { resource } = await client.request(
+        "GET",
+        "/.well-known/oauth-protected-resource",
+        { auth: false },
+      );
+
+      return resource;
+    },
+
+    listConnections() {
+      return client.request("GET", "/me/connections");
+    },
+
+    async revokeConnection(connectionId) {
+      await client.request(
+        "DELETE",
+        `/me/connections/${encodeURIComponent(connectionId)}`,
+      );
+    },
+
     exportData() {
       return client.request("GET", "/me/export", {
         timeoutMs: EXPORT_TIMEOUT_MS,

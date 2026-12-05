@@ -32,7 +32,13 @@ const TOKENS = [
 ];
 
 function renderPanel(api) {
-  return renderWithAuth(<AccessTokensPanel t={t} language="en" />, { api });
+  return renderWithAuth(<AccessTokensPanel t={t} language="en" />, {
+    api: {
+      listConnections: vi.fn().mockResolvedValue([]),
+      getMcpResourceUrl: vi.fn().mockRejectedValue(new Error("off")),
+      ...api,
+    },
+  });
 }
 
 function createdToken(overrides = {}) {
@@ -57,7 +63,7 @@ describe("AccessTokensPanel", () => {
   it("lists tokens with prefix, scopes, last use and expiry", async () => {
     renderPanel({ listAccessTokens: vi.fn().mockResolvedValue(TOKENS) });
 
-    expect(screen.getByRole("status")).toHaveTextContent(t.tokensLoading);
+    expect(screen.getByText(t.tokensLoading)).toHaveAttribute("role", "status");
 
     const list = await screen.findByRole("list", { name: t.tokensListLabel });
     const [first, second] = within(list).getAllByRole("listitem");

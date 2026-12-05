@@ -256,3 +256,40 @@
   line-height: 1.5;
   color: var(--color-text-secondary);
 }
+
+/* OAuth consent page (an app such as Claude asks to connect) */
+.oauth-consent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.oauth-account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.oauth-scopes-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.oauth-scopes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.oauth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
