@@ -22,9 +22,10 @@ export function renderWithAuth(
     api = {},
     setUser = vi.fn(),
     endSession = vi.fn(),
+    enabled = status !== AUTH_STATUS.disabled,
   } = {},
 ) {
-  const value = { status, user, api, setUser, endSession };
+  const value = { status, user, api, setUser, endSession, enabled };
 
   const view = render(
     <MemoryRouter initialEntries={[path]} useTransitions={false}>

@@ -30,6 +30,7 @@ import {
   ARCHIVE_SERIES_PATH,
   getAuthRouteForPathname,
   getLegalRouteForPathname,
+  getOAuthConsentRouteForPathname,
   getRouteForPathname,
 } from "./routes";
 import DailyRoutinePage from "./pages/DailyRoutinePage";
@@ -38,6 +39,7 @@ import ArchivePage from "./pages/ArchivePage";
 import ProjectsPage from "./pages/ProjectsPage";
 import SettingsPage from "./pages/SettingsPage";
 import LegalPage from "./pages/LegalPage";
+import OAuthConsentPage from "./pages/OAuthConsentPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
@@ -137,9 +139,14 @@ function AppContent() {
   const { enabled: authEnabled } = useAuth();
   const termsPending = useTermsPending();
   const legalRoute = getLegalRouteForPathname(pathname);
+  const oauthConsentRoute = getOAuthConsentRouteForPathname(pathname);
   const authRoute = authEnabled ? getAuthRouteForPathname(pathname) : null;
   const currentRoute =
-    legalRoute ?? authRoute ?? getRouteForPathname(pathname) ?? routes[0];
+    legalRoute ??
+    oauthConsentRoute ??
+    authRoute ??
+    getRouteForPathname(pathname) ??
+    routes[0];
   const projectMatch = useMatch(PROJECT_DETAIL_PATH);
   const selectedProjectId = projectMatch ? projectMatch.params.projectId : null;
   const selectedProject =
@@ -619,6 +626,14 @@ function AppContent() {
   const fontStyle = {
     "--font-main": `'${fontFamily}', system-ui, sans-serif`,
   };
+
+  if (oauthConsentRoute) {
+    return (
+      <div className={`auth-shell theme-${theme}`} style={fontStyle}>
+        <OAuthConsentPage t={t} />
+      </div>
+    );
+  }
 
   if (legalRoute) {
     return (

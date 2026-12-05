@@ -28,6 +28,14 @@ export const legalRoutes = [
   { key: "Terms", path: "/terms", titleKey: "legalTermsTitle" },
 ];
 
+// Where Anchorly's OAuth server sends people to approve an app such as a
+// Claude connector. Shown without the app shell, signed in or not.
+export const oauthConsentRoute = {
+  key: "OAuthConsent",
+  path: "/oauth/consent",
+  titleKey: "oauthConsentPageTitle",
+};
+
 export const accountRoute = {
   key: "Account",
   path: "/account",
@@ -75,6 +83,10 @@ export function getAuthRouteForPathname(pathname) {
   return (
     authRoutes.find((candidate) => matchPath(candidate.path, pathname)) ?? null
   );
+}
+
+export function getOAuthConsentRouteForPathname(pathname) {
+  return matchPath(oauthConsentRoute.path, pathname) ? oauthConsentRoute : null;
 }
 
 export function getLegalRouteForPathname(pathname) {

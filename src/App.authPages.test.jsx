@@ -43,6 +43,22 @@ describe("auth pages in the app", () => {
     expect(document.title).toBe("Anchorly — Sign in");
   });
 
+  it("renders the OAuth consent page without the app shell", async () => {
+    vi.stubEnv("VITE_AUTH_ENABLED", "true");
+    vi.stubGlobal("fetch", vi.fn());
+
+    renderApp("/oauth/consent?error=invalid_client");
+
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "Connection request is invalid",
+      }),
+    ).toBeInTheDocument();
+    expect(document.querySelector(".sidebar")).toBeNull();
+    expect(document.title).toBe("Anchorly — Connect an app");
+  });
+
   it("renders the register page", async () => {
     vi.stubEnv("VITE_AUTH_ENABLED", "true");
     vi.stubGlobal("fetch", vi.fn());
