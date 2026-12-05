@@ -4,7 +4,9 @@ export const ACCESS_TOKEN_SCOPES = [
   "tasks:read",
   "tasks:write",
   "projects:read",
+  "projects:write",
   "routines:read",
+  "routines:write",
 ];
 
 export const ACCESS_TOKEN_EXPIRY_DAYS = [7, 30, 90, 365];
@@ -21,7 +23,9 @@ export const CLAUDE_TOKEN_SCOPES = [
   "tasks:read",
   "tasks:write",
   "projects:read",
+  "projects:write",
   "routines:read",
+  "routines:write",
 ];
 
 export const CLAUDE_TOKEN_EXPIRY_DAYS = 365;

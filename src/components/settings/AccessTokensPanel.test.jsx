@@ -118,6 +118,11 @@ describe("AccessTokensPanel", () => {
         name: new RegExp(t.tokensScopeNames["routines:read"]),
       }),
     );
+    await user.click(
+      screen.getByRole("checkbox", {
+        name: new RegExp(t.tokensScopeNames["routines:write"]),
+      }),
+    );
     await user.selectOptions(
       screen.getByRole("combobox", { name: t.tokensExpiryLabel }),
       t.tokensExpiryNever,
@@ -126,7 +131,7 @@ describe("AccessTokensPanel", () => {
 
     expect(createAccessToken).toHaveBeenCalledWith({
       name: "Laptop",
-      scopes: ["tasks:read", "projects:read"],
+      scopes: ["tasks:read", "projects:read", "projects:write"],
       expiresInDays: null,
     });
 
