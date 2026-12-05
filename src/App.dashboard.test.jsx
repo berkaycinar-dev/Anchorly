@@ -78,6 +78,25 @@ describe("dashboard", () => {
     expect(screen.getByText("Today's Tasks")).toBeInTheDocument();
   });
 
+  it("formats the progress ring percent for the language", () => {
+    seed({
+      tasks: [
+        task("Write report", TODAY, { completed: true, completedAt: TODAY }),
+        task("Call the bank", TODAY),
+        task("Plan the week", TODAY),
+      ],
+    });
+    const { unmount } = renderApp("/");
+
+    expect(within(card("Today's progress")).getByText("33%")).toBeVisible();
+    unmount();
+
+    localStorage.setItem("language", JSON.stringify("tr"));
+    renderApp("/");
+
+    expect(within(card("Bugünkü görev durumu")).getByText("%33")).toBeVisible();
+  });
+
   it("links each card to its page", async () => {
     const user = userEvent.setup();
     seed();
@@ -193,7 +212,7 @@ describe("dashboard", () => {
     expect(
       within(overdue).getAllByRole("button", { name: /^Open the details/ }),
     ).toHaveLength(2);
-    expect(within(overdue).getByText("+1 more tasks")).toBeInTheDocument();
+    expect(within(overdue).getByText("+1 more task")).toBeInTheDocument();
     expect(within(overdue).getByText("3")).toBeInTheDocument();
   });
 
@@ -211,7 +230,7 @@ describe("dashboard", () => {
       }),
     ).toHaveLength(2);
     expect(
-      within(card("Upcoming")).getByText(/\+1 more days/),
+      within(card("Upcoming")).getByText(/\+1 more day ·/),
     ).toBeInTheDocument();
     unmount();
 

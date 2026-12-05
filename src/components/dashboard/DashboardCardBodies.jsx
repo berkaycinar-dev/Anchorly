@@ -54,7 +54,7 @@ export function TodayRingBody({ data, t }) {
           transform="rotate(-90 62 62)"
         />
         <text x="62" y="70" textAnchor="middle">
-          {`%${percent}`}
+          {t.formatPercent(percent)}
         </text>
       </svg>
       <div className="dashboard-ring-text">
