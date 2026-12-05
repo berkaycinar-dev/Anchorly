@@ -236,7 +236,7 @@ describe("calendar day panel", () => {
     ).toBeInTheDocument();
     expect(
       within(panel).getByRole("progressbar", {
-        name: "0 of 1 tasks completed",
+        name: "0 of 1 task completed",
       }),
     ).toBeInTheDocument();
   });

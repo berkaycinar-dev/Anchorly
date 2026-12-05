@@ -1180,7 +1180,7 @@ export const strings = {
       "routines:write": "Add, change and check off routines",
     },
     tokensExpiryLabel: "Expires after",
-    tokensExpiryDays: (days) => `${days} days`,
+    tokensExpiryDays: (days) => (days === 1 ? "1 day" : `${days} days`),
     tokensExpiryNever: "Never",
     tokensCreate: "Create token",
     tokensCreated: "Token created.",
@@ -1421,7 +1421,8 @@ export const strings = {
 
       return days === -1 ? "1 day overdue" : `${-days} days overdue`;
     },
-    projectProgressAria: (done, total) => `${done} of ${total} tasks completed`,
+    projectProgressAria: (done, total) =>
+      `${done} of ${total} ${total === 1 ? "task" : "tasks"} completed`,
     projectViewsLabel: "Project view",
     projectViewBoard: "Board",
     projectViewList: "List",
@@ -1436,10 +1437,11 @@ export const strings = {
       "Press space to pick up a task, use the left and right arrow keys to change columns, and press space or enter to drop it.",
     projectTaskMovedAnnouncement: (title, column) =>
       `${title}: moved to "${column}"`,
-    projectDoneMore: (count) => `+${count} more tasks`,
+    projectDoneMore: (count) =>
+      count === 1 ? "+1 more task" : `+${count} more tasks`,
     projectCardSteps: (done, total) => `${done}/${total} steps`,
     projectCardStepsAria: (done, total) =>
-      `${done} of ${total} steps completed`,
+      `${done} of ${total} ${total === 1 ? "step" : "steps"} completed`,
     projectCardAttachmentsAria: (count) =>
       count === 1 ? "1 attachment" : `${count} attachments`,
     archiveProjectAction: (name) => `Archive project ${name}`,
@@ -1472,7 +1474,7 @@ export const strings = {
     weekCompletedMessage: (count) =>
       `You've completed ${count} task${count !== 1 ? "s" : ""} this week.`,
     routineStreakMessage: (routineName, days) =>
-      `You've kept up ${routineName} for ${days} days.`,
+      `You've kept up ${routineName} for ${days === 1 ? "1 day" : `${days} days`}.`,
 
     statToday: "Today's Tasks",
     statCompleted: "Completed",
@@ -1545,11 +1547,16 @@ export const strings = {
     },
     ringLabel: (percent) => `${percent} percent done today`,
     tasksDoneLabel: "tasks done",
-    moreTasksLabel: (count) => `+${count} more tasks`,
-    moreTodayTasksLabel: (count) => `${count} more tasks · all of today`,
-    moreRoutinesLabel: (count) => `+${count} more routines`,
-    moreProjectsLabel: (count) => `+${count} more projects`,
-    moreDaysLabel: (count) => `+${count} more days · make it wide to see all`,
+    moreTasksLabel: (count) =>
+      count === 1 ? "+1 more task" : `+${count} more tasks`,
+    moreTodayTasksLabel: (count) =>
+      `${count === 1 ? "1 more task" : `${count} more tasks`} · all of today`,
+    moreRoutinesLabel: (count) =>
+      count === 1 ? "+1 more routine" : `+${count} more routines`,
+    moreProjectsLabel: (count) =>
+      count === 1 ? "+1 more project" : `+${count} more projects`,
+    moreDaysLabel: (count) =>
+      `${count === 1 ? "+1 more day" : `+${count} more days`} · make it wide to see all`,
     overdueCountLabel: "overdue tasks",
     overdueHint: "Open a task to see its details and change its date.",
     noTodayTasks: "No tasks for today.",
@@ -1559,14 +1566,15 @@ export const strings = {
     noProjects: "No projects yet.",
     routineDoneState: "Done",
     routinePendingState: "Pending",
-    streakDays: (count) => `${count} days`,
+    streakDays: (count) => (count === 1 ? "1 day" : `${count} days`),
     noStreak: "No streak",
     projectNextDate: (date) => `Next: ${date}`,
     projectNoDate: "No date",
-    taskCountLabel: (count) => `${count} tasks`,
+    taskCountLabel: (count) => (count === 1 ? "1 task" : `${count} tasks`),
     activeCountLabel: (count) => `${count} active`,
     averagePercentLabel: (percent) => `avg. ${percent}%`,
-    calendarTaskDaysLabel: (count) => `Tasks on ${count} days`,
+    calendarTaskDaysLabel: (count) =>
+      count === 1 ? "Tasks on 1 day" : `Tasks on ${count} days`,
     weeklyTipPercent: (percent) => `${percent}% done`,
     weeklyTipRoutines: (done, total) => `${done} / ${total} routines done`,
     openTaskLabel: (title) => `Open the details of ${title}`,

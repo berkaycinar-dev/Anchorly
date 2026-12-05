@@ -15,9 +15,9 @@ Anchorly is a task and habit dashboard built with React. Daily tasks, routines, 
 | --------------------------------------------------------------- | ------------------------------------------------------------- |
 | ![Dashboard, light theme](docs/screenshots/dashboard-light.png) | ![Dashboard, dark theme](docs/screenshots/dashboard-dark.png) |
 | **Today**                                                       | **Daily Routine**                                             |
-| ![Today page](docs/screenshots/today.png)                       | ![Daily routine table](docs/screenshots/routine.png)          |
-
-![Calendar page](docs/screenshots/calendar.png)
+| ![Today page](docs/screenshots/today.png)                       | ![Daily routine week view](docs/screenshots/routine.png)      |
+| **Calendar**                                                    | **Projects**                                                  |
+| ![Calendar page](docs/screenshots/calendar.png)                 | ![Projects board](docs/screenshots/projects.png)              |
 
 ---
 
