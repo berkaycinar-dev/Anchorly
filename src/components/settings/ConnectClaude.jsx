@@ -111,8 +111,50 @@ function ClientTabs({ t, token }) {
   );
 }
 
+function RemoteConnector({ t, url }) {
+  return (
+    <div className="claude-remote">
+      <h5 className="claude-remote-title">{t.claudeRemoteTitle}</h5>
+      <p className="settings-row-description">{t.claudeRemoteHint}</p>
+      <CopyField
+        value={url}
+        label={t.claudeRemoteFieldLabel}
+        copyLabel={t.tokensCopy}
+        copiedMessage={t.claudeCopied}
+        failedMessage={t.tokensCopyFailed}
+      />
+    </div>
+  );
+}
+
+// The connector address comes from the API, so it is shown only when the
+// API offers the remote MCP endpoint.
+function useRemoteMcpUrl(api) {
+  const [url, setUrl] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    api.getMcpResourceUrl().then(
+      (resource) => {
+        if (!cancelled && typeof resource === "string") {
+          setUrl(resource);
+        }
+      },
+      () => {},
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, [api]);
+
+  return url;
+}
+
 export default function ConnectClaude({ t, tokens, onCreated, onRevoked }) {
   const { api } = useAuth();
+  const remoteMcpUrl = useRemoteMcpUrl(api);
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const [alert, setAlert] = useState(null);
@@ -227,6 +269,7 @@ export default function ConnectClaude({ t, tokens, onCreated, onRevoked }) {
           {existing.length > 0 ? t.claudeRegenerate : t.claudeConnect}
         </Button>
       </div>
+      {remoteMcpUrl ? <RemoteConnector t={t} url={remoteMcpUrl} /> : null}
     </div>
   );
 }

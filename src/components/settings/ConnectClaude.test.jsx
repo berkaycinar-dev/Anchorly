@@ -10,6 +10,7 @@ import { ApiError } from "../../data/api/ApiError";
 import { strings } from "../../strings";
 import { renderWithAuth } from "../../test/renderWithAuth";
 import AccessTokensPanel from "./AccessTokensPanel";
+import ConnectClaude from "./ConnectClaude";
 
 const t = strings.en;
 const SECRET = `anc_${"c".repeat(43)}`;
@@ -35,7 +36,13 @@ function created() {
 }
 
 function renderPanel(api) {
-  return renderWithAuth(<AccessTokensPanel t={t} language="en" />, { api });
+  return renderWithAuth(<AccessTokensPanel t={t} language="en" />, {
+    api: {
+      listConnections: vi.fn().mockResolvedValue([]),
+      getMcpResourceUrl: vi.fn().mockRejectedValue(new Error("off")),
+      ...api,
+    },
+  });
 }
 
 function connectButton(name = t.claudeConnect) {
@@ -238,5 +245,39 @@ describe("Connect to Claude", () => {
       t.tokensLimitReached(10),
     );
     expect(screen.getByRole("button", { name: t.claudeConnect })).toBeEnabled();
+  });
+});
+
+describe("Connect to Claude on the web and mobile", () => {
+  function renderConnect(getMcpResourceUrl) {
+    renderWithAuth(
+      <ConnectClaude
+        t={t}
+        tokens={[]}
+        onCreated={vi.fn()}
+        onRevoked={vi.fn()}
+      />,
+      { api: { getMcpResourceUrl } },
+    );
+  }
+
+  it("shows the connector address the API reports", async () => {
+    renderConnect(
+      vi.fn().mockResolvedValue("https://api.anchorly.example/mcp"),
+    );
+
+    expect(
+      await screen.findByDisplayValue("https://api.anchorly.example/mcp"),
+    ).toBeInTheDocument();
+    expect(screen.getByText(t.claudeRemoteTitle)).toBeInTheDocument();
+  });
+
+  it("hides it when the API has no remote endpoint", async () => {
+    const getMcpResourceUrl = vi.fn().mockRejectedValue(new Error("404"));
+
+    renderConnect(getMcpResourceUrl);
+
+    await vi.waitFor(() => expect(getMcpResourceUrl).toHaveBeenCalled());
+    expect(screen.queryByText(t.claudeRemoteTitle)).not.toBeInTheDocument();
   });
 });

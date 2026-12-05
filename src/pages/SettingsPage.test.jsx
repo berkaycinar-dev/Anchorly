@@ -55,7 +55,11 @@ describe("SettingsPage", () => {
       auth: {
         status: AUTH_STATUS.signedIn,
         user: { id: "u1", email: "dev@anchorly.local", displayName: "Dev" },
-        api: { listAccessTokens },
+        api: {
+          listAccessTokens,
+          listConnections: vi.fn().mockResolvedValue([]),
+          getMcpResourceUrl: vi.fn().mockRejectedValue(new Error("off")),
+        },
       },
     });
 
