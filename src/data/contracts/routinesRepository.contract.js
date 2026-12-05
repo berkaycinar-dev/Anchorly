@@ -63,6 +63,44 @@ export function runRoutinesRepositoryContract(name, createRepository) {
       ]);
     });
 
+    it("renames a routine and keeps its place and checks", async () => {
+      const repository = await setUp();
+
+      const renamed = await repository.update(FIRST_ID, {
+        title: "Drink water",
+      });
+
+      expect(renamed).toEqual({ id: FIRST_ID, title: "Drink water" });
+      expect(repository.getSnapshot()).toEqual({
+        routines: [{ id: FIRST_ID, title: "Drink water" }, SECOND],
+        checks: CHECKS,
+      });
+    });
+
+    it("puts the routines in a new order", async () => {
+      const repository = await setUp([FIRST, SECOND, NEW_ROUTINE]);
+
+      await repository.reorder([NEW_ID, FIRST_ID, SECOND_ID]);
+
+      expect(repository.getSnapshot().routines).toEqual([
+        NEW_ROUTINE,
+        FIRST,
+        SECOND,
+      ]);
+    });
+
+    it("keeps the routines left out of a new order after the listed ones", async () => {
+      const repository = await setUp([FIRST, SECOND, NEW_ROUTINE]);
+
+      await repository.reorder([NEW_ID]);
+
+      expect(repository.getSnapshot().routines).toEqual([
+        NEW_ROUTINE,
+        FIRST,
+        SECOND,
+      ]);
+    });
+
     it("removes the routine together with all of its checks", async () => {
       const repository = await setUp();
 

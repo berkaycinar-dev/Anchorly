@@ -15,6 +15,8 @@ export default function DailyRoutinePage({
   routineMonthIndex,
   routineDays,
   routines,
+  renameRoutine,
+  moveRoutine,
   deleteRoutine,
   routineChecks,
   getRoutineKey,
@@ -73,6 +75,8 @@ export default function DailyRoutinePage({
           routines={routines}
           routineChecks={routineChecks}
           toggleRoutineForDate={toggleRoutineForDate}
+          renameRoutine={renameRoutine}
+          moveRoutine={moveRoutine}
           deleteRoutine={deleteRoutine}
           getRoutineStreak={getRoutineStreak}
           addRoutine={addRoutine}
@@ -137,6 +141,8 @@ export default function DailyRoutinePage({
         routineChecks={routineChecks}
         getRoutineKey={getRoutineKey}
         toggleRoutineCheck={toggleRoutineCheck}
+        renameRoutine={renameRoutine}
+        moveRoutine={moveRoutine}
         deleteRoutine={deleteRoutine}
         t={t}
         language={language}

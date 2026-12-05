@@ -4,6 +4,7 @@ import {
   getRoutineKeyForDate,
   parseLocalDate,
 } from "../../utils/dateHelpers";
+import { applyRoutineOrder } from "../../utils/routineOrder";
 import combineLocalStores from "./combineLocalStores";
 import createLocalStore from "./createLocalStore";
 
@@ -23,6 +24,24 @@ export default function createLocalRoutinesRepository() {
   function create(routine) {
     routinesStore.set((currentRoutines) => [...currentRoutines, routine]);
     return Promise.resolve(routine);
+  }
+
+  function update(id, patch) {
+    routinesStore.set((currentRoutines) =>
+      currentRoutines.map((routine) =>
+        routine.id === id ? { ...routine, ...patch } : routine,
+      ),
+    );
+    return Promise.resolve(
+      routinesStore.getSnapshot().find((routine) => routine.id === id) ?? null,
+    );
+  }
+
+  function reorder(orderedIds) {
+    routinesStore.set((currentRoutines) =>
+      applyRoutineOrder(currentRoutines, orderedIds),
+    );
+    return Promise.resolve();
   }
 
   function remove(id) {
@@ -52,6 +71,8 @@ export default function createLocalRoutinesRepository() {
     subscribe: combined.subscribe,
     start,
     create,
+    update,
+    reorder,
     remove,
     setCheck,
   };

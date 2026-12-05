@@ -102,6 +102,7 @@ function AppContent() {
     updateTaskDescription,
     updateTaskDate,
     updateTaskRepeat,
+    stopSeries,
     toggleTaskImportant,
     updateTaskTime,
     updateTaskCategory,
@@ -127,6 +128,8 @@ function AppContent() {
     toggleRoutineCheck,
     toggleRoutineForDate,
     addRoutine,
+    renameRoutine,
+    moveRoutine,
     deleteRoutine,
     getRoutineStreak,
     getWeeklyProductivity,
@@ -545,6 +548,8 @@ function AppContent() {
         routineMonthIndex={routineMonthIndex}
         routineDays={routineDays}
         routines={routines}
+        renameRoutine={renameRoutine}
+        moveRoutine={moveRoutine}
         deleteRoutine={deleteRoutine}
         routineChecks={routineChecks}
         getRoutineKey={getRoutineKeyForMonth}
@@ -580,6 +585,7 @@ function AppContent() {
         deleteTask={deleteTask}
         setSelectedTaskId={setSelectedTaskId}
         reorderTasks={reorderTasks}
+        stopSeries={stopSeries}
         t={t}
       />
     ),

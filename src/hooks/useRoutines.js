@@ -11,6 +11,7 @@ import {
   calculateRoutineStreak,
   calculateWeeklyProductivity,
 } from "../utils/routineStats";
+import { getMovedRoutineIds } from "../utils/routineOrder";
 
 export default function useRoutines(today) {
   const [{ routines, checks: routineChecks }, repository] =
@@ -56,6 +57,31 @@ export default function useRoutines(today) {
     repository.create({ id: createId(), title });
   }
 
+  function renameRoutine(id, title) {
+    const trimmed = title.trim();
+    const routine = repository
+      .getSnapshot()
+      .routines.find((current) => current.id === id);
+
+    if (!routine || trimmed === "" || trimmed === routine.title) {
+      return;
+    }
+
+    repository.update(id, { title: trimmed });
+  }
+
+  function moveRoutine(id, offset) {
+    const orderedIds = getMovedRoutineIds(
+      repository.getSnapshot().routines,
+      id,
+      offset,
+    );
+
+    if (orderedIds) {
+      repository.reorder(orderedIds);
+    }
+  }
+
   function deleteRoutine(id) {
     repository.remove(id);
   }
@@ -83,6 +109,8 @@ export default function useRoutines(today) {
     toggleRoutineCheck,
     toggleRoutineForDate,
     addRoutine,
+    renameRoutine,
+    moveRoutine,
     deleteRoutine,
     getRoutineStreak,
     getWeeklyProductivity,

@@ -56,6 +56,29 @@ export function generateRepeatOccurrences(
   return newOccurrences;
 }
 
+// What stopping a series on endDate changes: the unfinished copies after it
+// are removed and every other copy gets repeat "none", so addFutureOccurrences
+// finds nothing to top up. The copies keep repeatGroupId and stay in the
+// archive. Same rule as POST /tasks/series/{repeatGroupId}/stop in the API.
+export function getSeriesStopChanges(tasks, repeatGroupId, endDate) {
+  const removeIds = [];
+  const updates = [];
+
+  tasks.forEach((task) => {
+    if (!repeatGroupId || task.repeatGroupId !== repeatGroupId) {
+      return;
+    }
+
+    if (!task.completed && task.date > endDate) {
+      removeIds.push(task.id);
+    } else if (task.repeat !== "none") {
+      updates.push({ id: task.id, patch: { repeat: "none" } });
+    }
+  });
+
+  return { removeIds, updates };
+}
+
 export function isTaskOverdue(task, today) {
   return !task.completed && Boolean(task.date) && task.date < today;
 }

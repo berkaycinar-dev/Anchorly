@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { ChevronLeft } from "lucide-react";
 import Icon from "../Icon";
 import ArchivePagination from "./ArchivePagination";
+import ConfirmDeleteDialog from "../taskDetail/ConfirmDeleteDialog";
 import { getCategoryLabel } from "../../utils/categoryHelpers";
 import {
   SERIES_PAGE_SIZE,
@@ -33,17 +34,30 @@ const STATUS_LABEL_KEYS = {
 const RING_RADIUS = 36;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
-function SeriesDetail({ series, today, toggleTask, onSelectTask, t }) {
+function SeriesDetail({
+  series,
+  today,
+  toggleTask,
+  onSelectTask,
+  onStopSeries,
+  t,
+}) {
   const navigate = useNavigate();
   const [filter, setFilter] = useState("all");
+  const [isConfirmingStop, setIsConfirmingStop] = useState(false);
   const [page, setPage] = useState(() =>
     getTodayPageIndex(series.occurrences, today),
   );
 
   const visible = filterOccurrences(series.occurrences, filter);
   const slice = getPageSlice(visible, page, SERIES_PAGE_SIZE);
-  const ruleText =
-    series.repeat === "daily" ? t.repeatDailyHint : t.repeatWeeklyHint;
+  let ruleText = t.repeatWeeklyHint;
+
+  if (series.stopped) {
+    ruleText = t.seriesStoppedHint;
+  } else if (series.repeat === "daily") {
+    ruleText = t.repeatDailyHint;
+  }
 
   function changeFilter(value) {
     setFilter(value);
@@ -220,9 +234,31 @@ function SeriesDetail({ series, today, toggleTask, onSelectTask, t }) {
                 <dd>{formatShortDate(series.endDate, t.dateLocale)}</dd>
               </div>
             </dl>
+            {!series.stopped && (
+              <button
+                type="button"
+                className="btn btn-secondary archive-stop-button"
+                onClick={() => setIsConfirmingStop(true)}
+              >
+                {t.stopSeriesButton}
+              </button>
+            )}
           </section>
         </aside>
       </div>
+
+      {isConfirmingStop && (
+        <ConfirmDeleteDialog
+          message={t.stopSeriesConfirm(formatShortDate(today, t.dateLocale))}
+          cancelLabel={t.cancelButton}
+          confirmLabel={t.stopSeriesConfirmButton}
+          onCancel={() => setIsConfirmingStop(false)}
+          onConfirm={() => {
+            setIsConfirmingStop(false);
+            onStopSeries(series.id, today);
+          }}
+        />
+      )}
     </section>
   );
 }

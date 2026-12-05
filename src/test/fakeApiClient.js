@@ -333,6 +333,31 @@ export default function createFakeApiClient({
       );
     }
 
+    if (root === "routines" && second === "reorder" && method === "POST") {
+      const missing = body.orderedIds.find(
+        (id) => !storedRoutines.some((routine) => routine.id === id),
+      );
+
+      if (missing) {
+        throw createError(
+          404,
+          "NOT_FOUND",
+          "One or more routines were not found",
+        );
+      }
+
+      const listed = body.orderedIds.map((id) =>
+        storedRoutines.find((routine) => routine.id === id),
+      );
+      const rest = storedRoutines.filter(
+        (routine) => !body.orderedIds.includes(routine.id),
+      );
+
+      storedRoutines.splice(0, storedRoutines.length, ...listed, ...rest);
+
+      return null;
+    }
+
     if (root === "routines" && third === "checks" && method === "PUT") {
       if (!storedRoutines.some((routine) => routine.id === second)) {
         throw createError(404, "NOT_FOUND", `${second} does not exist`);

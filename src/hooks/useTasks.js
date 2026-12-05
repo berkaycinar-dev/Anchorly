@@ -4,6 +4,7 @@ import { createId } from "../lib/id";
 import {
   generateRepeatOccurrences,
   getReorderedActiveTaskIds,
+  getSeriesStopChanges,
 } from "../utils/taskHelpers";
 
 export default function useTasks(today) {
@@ -184,6 +185,27 @@ export default function useTasks(today) {
     }));
   }
 
+  // Ends a repeating series on endDate: unfinished copies after it go away,
+  // and every copy that stays stops repeating so no copies are added again.
+  const stopSeries = useCallback(
+    (repeatGroupId, endDate) => {
+      const { removeIds, updates } = getSeriesStopChanges(
+        repository.getSnapshot(),
+        repeatGroupId,
+        endDate,
+      );
+
+      if (removeIds.length > 0) {
+        repository.removeMany(removeIds);
+      }
+
+      if (updates.length > 0) {
+        repository.updateMany(updates);
+      }
+    },
+    [repository],
+  );
+
   function updateTaskRepeat(taskId, newRepeat) {
     const currentTasks = repository.getSnapshot();
     const targetTask = currentTasks.find((task) => task.id === taskId);
@@ -205,6 +227,12 @@ export default function useTasks(today) {
 
     if (staleFutureIds.length > 0) {
       repository.removeMany(staleFutureIds);
+    }
+
+    if (oldGroupId) {
+      // The earlier copies stay in the old series; without this the app
+      // would top that series up again from its latest copy.
+      stopSeries(oldGroupId, targetTask.date);
     }
 
     if (newRepeat === "none") {
@@ -274,6 +302,7 @@ export default function useTasks(today) {
     updateTaskDescription,
     updateTaskDate,
     updateTaskRepeat,
+    stopSeries,
     toggleTaskImportant,
     updateTaskTime,
     updateTaskCategory,

@@ -25,6 +25,8 @@ export default function RoutineWeekView({
   routines,
   routineChecks,
   toggleRoutineForDate,
+  renameRoutine,
+  moveRoutine,
   deleteRoutine,
   getRoutineStreak,
   addRoutine,
@@ -146,7 +148,7 @@ export default function RoutineWeekView({
         )}
 
         <div className="routine-card-grid">
-          {routines.map((routine) => (
+          {routines.map((routine, index) => (
             <RoutineCard
               key={routine.id}
               routine={routine}
@@ -156,6 +158,13 @@ export default function RoutineWeekView({
                 selectedDate,
               )}
               onToggle={() => toggleRoutineForDate(routine.id, selectedDate)}
+              onRename={(title) => renameRoutine(routine.id, title)}
+              onMoveUp={index > 0 ? () => moveRoutine(routine.id, -1) : null}
+              onMoveDown={
+                index < routines.length - 1
+                  ? () => moveRoutine(routine.id, 1)
+                  : null
+              }
               onDelete={() => deleteRoutine(routine.id)}
               streak={getRoutineStreak(routine.id)}
               history={getRoutineHistory(

@@ -78,6 +78,64 @@ describe("useRoutines deleteRoutine", () => {
   });
 });
 
+describe("useRoutines renameRoutine", () => {
+  it("renames a routine with the trimmed title", () => {
+    const { result } = renderRoutines();
+
+    act(() => {
+      result.current.renameRoutine(FIRST_ID, "  Drink water ");
+    });
+
+    expect(result.current.routines).toEqual([
+      { id: FIRST_ID, title: "Drink water" },
+      { id: SECOND_ID, title: "Routine 2" },
+    ]);
+  });
+
+  it("keeps the title for an empty name or an unknown id", () => {
+    const { result } = renderRoutines();
+
+    act(() => {
+      result.current.renameRoutine(FIRST_ID, "   ");
+      result.current.renameRoutine(THIRD_ID, "Walk");
+    });
+
+    expect(result.current.routines).toEqual(ROUTINES);
+  });
+});
+
+describe("useRoutines moveRoutine", () => {
+  it("moves a routine down and up", () => {
+    const { result } = renderRoutines();
+
+    act(() => {
+      result.current.moveRoutine(FIRST_ID, 1);
+    });
+
+    expect(result.current.routines.map((routine) => routine.id)).toEqual([
+      SECOND_ID,
+      FIRST_ID,
+    ]);
+
+    act(() => {
+      result.current.moveRoutine(FIRST_ID, -1);
+    });
+
+    expect(result.current.routines).toEqual(ROUTINES);
+  });
+
+  it("does nothing past the ends of the list", () => {
+    const { result } = renderRoutines();
+
+    act(() => {
+      result.current.moveRoutine(FIRST_ID, -1);
+      result.current.moveRoutine(SECOND_ID, 1);
+    });
+
+    expect(result.current.routines).toEqual(ROUTINES);
+  });
+});
+
 describe("useRoutines addRoutine", () => {
   it("adds a routine with a UUID id to the end of the list", () => {
     const { result } = renderRoutinesAt(ROUTINES);
